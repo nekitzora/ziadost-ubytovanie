@@ -1,0 +1,35 @@
+app:
+  public-url: ${APP_PUBLIC_URL:http://localhost:8080}
+
+kc:
+  public: ${KC_PUBLIC:http://localhost:8180}      # adresa pre prehliadač
+  internal: ${KC_INTERNAL:http://localhost:8180}  # adresa pre aplikáciu (v Dockeri iná)
+
+ais:
+  url: ${AIS_URL:http://localhost:8089}
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/ubyt
+    username: ubyt
+    password: ubyt
+  jpa:
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: ubyt-app
+            client-secret: ubyt-secret
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid,profile,email
+        provider:
+          keycloak:
+            authorization-uri: ${kc.public}/realms/ubyt/protocol/openid-connect/auth
+            token-uri: ${kc.internal}/realms/ubyt/protocol/openid-connect/token
+            jwk-set-uri: ${kc.internal}/realms/ubyt/protocol/openid-connect/certs
+            user-info-uri: ${kc.internal}/realms/ubyt/protocol/openid-connect/userinfo
+            user-name-attribute: preferred_username

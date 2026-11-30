@@ -1,0 +1,128 @@
+{
+  "realm": "ubyt",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "student"
+      },
+      {
+        "name": "admin"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "ubyt-app",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "ubyt-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/*",
+        "http://*:8080/*",
+        "https://*/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "+"
+      },
+      "protocolMappers": [
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "student1",
+      "enabled": true,
+      "email": "student1@student.euba.sk",
+      "emailVerified": true,
+      "firstName": "Anna",
+      "lastName": "Študentová",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "student1",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "student"
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "student2",
+      "enabled": true,
+      "email": "student2@student.euba.sk",
+      "emailVerified": true,
+      "firstName": "Boris",
+      "lastName": "Novák",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "student2",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "student"
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "student3",
+      "enabled": true,
+      "email": "student3@student.euba.sk",
+      "emailVerified": true,
+      "firstName": "Cyril",
+      "lastName": "Horváth",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "student3",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "student"
+      ],
+      "requiredActions": []
+    },
+    {
+      "username": "admin1",
+      "enabled": true,
+      "email": "admin1@euba.sk",
+      "emailVerified": true,
+      "firstName": "Peter",
+      "lastName": "Kováč",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin1",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ],
+      "requiredActions": []
+    }
+  ]
+}

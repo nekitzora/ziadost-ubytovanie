@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('História žiadostí')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments :: sidebar('student')}"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>História žiadostí</h1>
+                <p>Všetky vaše žiadosti a odvolania počas štúdia na univerzite.</p>
+            </div>
+        </div>
+
+        <form class="card-x mb-3" method="get" th:action="@{/student/historia}">
+            <div class="card-body-x row g-3 align-items-end">
+                <div class="col-sm-6 col-lg-2"><label class="form-label" for="od">Podaná od</label>
+                    <input type="date" class="form-control" id="od" name="od" th:value="${od}"></div>
+                <div class="col-sm-6 col-lg-2"><label class="form-label" for="do">Podaná do</label>
+                    <input type="date" class="form-control" id="do" name="do" th:value="${doDna}"></div>
+                <div class="col-sm-6 col-lg-3"><label class="form-label" for="vysledok">Výsledok</label>
+                    <select class="form-select" id="vysledok" name="vysledok">
+                        <option value="" th:selected="${vysledok == ''}">Všetky</option>
+                        <option value="PRIJATA" th:selected="${vysledok == 'PRIJATA'}">Prijatá</option>
+                        <option value="ZAMIETNUTA" th:selected="${vysledok == 'ZAMIETNUTA'}">Zamietnutá</option>
+                        <option value="PODANA" th:selected="${vysledok == 'PODANA'}">Bez rozhodnutia</option>
+                    </select></div>
+                <div class="col-sm-6 col-lg-2"><label class="form-label" for="zoradenie">Zoradenie</label>
+                    <select class="form-select" id="zoradenie" name="zoradenie">
+                        <option value="desc" th:selected="${zoradenie == 'desc'}">Najnovšie</option>
+                        <option value="asc" th:selected="${zoradenie == 'asc'}">Najstaršie</option>
+                    </select></div>
+                <div class="col-lg-3 d-flex gap-2">
+                    <button class="btn btn-primary flex-grow-1"><i class="bi bi-funnel me-1"></i>Filtrovať</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/student/historia}">Zrušiť</a>
+                </div>
+            </div>
+        </form>
+
+        <div class="card-x">
+            <div class="card-head"><h2>Žiadosti</h2>
+                <small th:text="'Zobrazené ' + ${#lists.size(zaznamy)} + ' z ' + ${pocetVsetkych}"></small></div>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(zaznamy)}">
+                <table class="table table-x">
+                    <thead><tr><th>Akademický rok</th><th>Dátum podania</th><th class="text-end">Body</th><th class="text-end">Poradie</th>
+                        <th>Stav</th><th>Rozhodnutie</th><th>Odvolanie</th></tr></thead>
+                    <tbody>
+                    <tr th:each="z : ${zaznamy}">
+                        <td><b th:text="${z.obdobie.akademickyRok}"></b><span class="sub" th:text="${z.program}"></span></td>
+                        <td th:text="${#temporals.format(z.podana, 'd. M. yyyy')}"></td>
+                        <td class="text-end" th:text="${#numbers.formatDecimal(z.body, 1, 2, 'COMMA')}"></td>
+                        <td class="text-end" th:text="${z.poradie} + '.'"></td>
+                        <td><span th:replace="~{fragments :: stav(${z.stav})}"></span></td>
+                        <td th:text="${z.rozhodnuta != null} ? ${#temporals.format(z.rozhodnuta, 'd. M. yyyy')} : 'Bez rozhodnutia'"></td>
+                        <td>
+                            <th:block th:if="${z.odvolanie}">
+                                <span th:replace="~{fragments :: stav(${z.odvolanie.stav})}"></span>
+                                <span class="sub" th:if="${z.odvolanie.vysledok}" th:text="${z.odvolanie.vysledok.nazov}"></span>
+                            </th:block>
+                            <span class="text-muted" th:unless="${z.odvolanie}">—</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="empty" th:if="${#lists.isEmpty(zaznamy)}">
+                <div class="empty-icon"><i class="bi bi-search"></i></div>
+                <h2>Žiadne žiadosti</h2>
+                <p>Zvoleným filtrom nezodpovedá žiadna žiadosť.</p>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Odvolanie')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments :: sidebar('student')}"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>Odvolanie</h1>
+                <p>Proti rozhodnutiu o žiadosti môžete podať jedno odvolanie do 10 kalendárnych dní od rozhodnutia.</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments :: flash}"></div>
+
+        <!-- Bez žiadosti -->
+        <div class="card-x empty" th:if="${ziadost == null}">
+            <div class="empty-icon"><i class="bi bi-file-earmark"></i></div>
+            <h2>Nemáte podanú žiadosť</h2>
+            <p>Odvolanie sa podáva proti rozhodnutiu o žiadosti. Najprv podajte žiadosť o ubytovanie.</p>
+            <a th:href="@{/student/ziadost}" class="btn btn-primary">Podať žiadosť</a>
+        </div>
+
+        <div class="row g-3" th:if="${ziadost != null}">
+            <div class="col-lg-7">
+                <!-- Podané odvolanie -->
+                <div class="card-x" th:if="${ziadost.odvolanie != null}" th:with="o=${ziadost.odvolanie}">
+                    <div class="card-head"><h2>Vaše odvolanie</h2><span th:replace="~{fragments :: stav(${o.stav})}"></span></div>
+                    <div class="card-body-x">
+                        <div class="section-title">Dôvod</div>
+                        <div class="quote" th:text="${o.dovodText}"></div>
+                        <ul class="timeline mt-4">
+                            <li><span class="dot"></span><b>Odvolanie podané</b><br>
+                                <small th:text="${#temporals.format(o.podane, 'd. M. yyyy HH:mm')}"></small></li>
+                            <li><span class="dot"></span><b>Prehodnocuje sa</b><br>
+                                <small th:text="'Administrátor rozhodne do ' + ${#temporals.format(o.lehotaVybavenia, 'd. M. yyyy')} + ' (15 pracovných dní)'"></small></li>
+                            <li th:if="${o.vybavene != null}"><span class="dot"></span><b th:text="'Vybavené – ' + ${o.vysledok.nazov}"></b><br>
+                                <small th:text="${#temporals.format(o.vybavene, 'd. M. yyyy HH:mm')} + ' · stav žiadosti: ' + ${ziadost.stav.nazov}"></small></li>
+                            <li th:if="${o.vybavene == null}"><span class="dot muted"></span><span class="text-muted">Čaká sa na rozhodnutie administrátora</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Formulár odvolania -->
+                <form class="card-x" th:if="${ziadost.odvolanie == null and ziadost.mozeOdvolat}" method="post" th:action="@{/student/odvolanie}">
+                    <div class="card-head"><h2>Podať odvolanie</h2>
+                        <small th:text="'Lehota do ' + ${#temporals.format(ziadost.lehotaOdvolania, 'd. M. yyyy')}"></small></div>
+                    <div class="card-body-x">
+                        <div class="section-title">Vyberte dôvod</div>
+                        <label class="choice" th:each="d : ${dovody}">
+                            <input type="radio" name="dovodId" th:value="${d.id}" class="form-check-input">
+                            <div><b th:text="${d.text}"></b><small>Dôvod stanovený ubytovacím oddelením</small></div>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="dovodId" value="" id="vlastny" class="form-check-input" th:checked="${text != null}">
+                            <div class="flex-grow-1"><b>Vlastný dôvod</b><small>10 až 1 000 znakov</small>
+                                <textarea name="text" id="text" class="form-control mt-2" rows="4" maxlength="1000"
+                                          placeholder="Popíšte, prečo nesúhlasíte s rozhodnutím…" th:text="${text}"></textarea>
+                                <div class="counter mt-1"><span id="pocet">0</span> / 1 000</div></div>
+                        </label>
+                    </div>
+                    <div class="card-head" style="border-top: 1px solid var(--line); border-bottom: 0;">
+                        <span class="hint">Podať možno najviac jedno odvolanie.</span>
+                        <button class="btn btn-primary"><i class="bi bi-send me-1"></i>Podať odvolanie</button>
+                    </div>
+                </form>
+
+                <!-- Bez rozhodnutia alebo po lehote -->
+                <div class="card-x empty" th:if="${ziadost.odvolanie == null and !ziadost.mozeOdvolat}">
+                    <div class="empty-icon"><i class="bi" th:classappend="${ziadost.rozhodnuta == null} ? 'bi-hourglass-split' : 'bi-calendar-x'"></i></div>
+                    <th:block th:if="${ziadost.rozhodnuta == null}">
+                        <h2>O žiadosti zatiaľ nebolo rozhodnuté</h2>
+                        <p>Odvolanie budete môcť podať po rozhodnutí administrátora. O rozhodnutí vás upozorníme notifikáciou.</p>
+                    </th:block>
+                    <th:block th:unless="${ziadost.rozhodnuta == null}">
+                        <h2>Lehota na odvolanie uplynula</h2>
+                        <p th:text="'Odvolanie bolo možné podať do ' + ${#temporals.format(ziadost.lehotaOdvolania, 'd. M. yyyy')} + '.'"></p>
+                    </th:block>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card-x">
+                    <div class="card-head"><h2>Rozhodnutie o žiadosti</h2><span th:replace="~{fragments :: stav(${ziadost.stav})}"></span></div>
+                    <div class="card-body-x">
+                        <dl class="kv">
+                            <dt>Akademický rok</dt><dd th:text="${ziadost.obdobie.akademickyRok}"></dd>
+                            <dt>Body</dt><dd th:text="${#numbers.formatDecimal(ziadost.body, 1, 2, 'COMMA')}"></dd>
+                            <dt>Poradie</dt><dd th:text="${ziadost.poradie} + '.'"></dd>
+                            <dt>Rozhodnuté</dt><dd th:text="${ziadost.rozhodnuta != null} ? ${#temporals.format(ziadost.rozhodnuta, 'd. M. yyyy')} : '—'"></dd>
+                            <dt>Lehota na odvolanie</dt><dd th:text="${ziadost.rozhodnuta != null} ? ${#temporals.format(ziadost.lehotaOdvolania, 'd. M. yyyy')} : '—'"></dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+    (function () {
+        const text = document.getElementById('text');
+        if (!text) return;
+        const pocet = document.getElementById('pocet');
+        const vlastny = document.getElementById('vlastny');
+        const obnov = () => { pocet.textContent = text.value.trim().length; };
+        text.addEventListener('input', obnov);
+        text.addEventListener('focus', () => { vlastny.checked = true; });
+        obnov();
+    })();
+</script>
+</body>
+</html>

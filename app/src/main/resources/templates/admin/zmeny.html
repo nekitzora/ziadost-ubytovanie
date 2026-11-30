@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Záznamy o zmenách')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments :: sidebar('admin')}"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>Záznamy o zmenách</h1>
+                <p>Každá ručná zmena údajov alebo poradia: kto, kedy, pôvodná a nová hodnota a dôvod.</p>
+            </div>
+        </div>
+
+        <div class="card-x">
+            <div class="table-wrap">
+                <table class="table table-x">
+                    <thead><tr><th>Kedy</th><th>Administrátor</th><th>Žiadosť</th><th>Údaj</th><th>Zmena</th><th>Dôvod</th></tr></thead>
+                    <tbody>
+                    <tr th:each="x : ${zaznamy}" class="klik" th:data-href="@{/admin/ziadost/{id}(id=${x.ziadost.id})}" onclick="location.href=this.dataset.href">
+                        <td class="text-nowrap" th:text="${#temporals.format(x.cas, 'd. M. yyyy HH:mm')}"></td>
+                        <td th:text="${x.administrator.celeMeno}"></td>
+                        <td><b th:text="${x.ziadost.meno + ' ' + x.ziadost.priezvisko}"></b><span class="sub" th:text="'č. ' + ${x.ziadost.id}"></span></td>
+                        <td th:text="${x.udaj}"></td>
+                        <td class="text-nowrap"><span class="text-muted" th:text="${x.povodnaHodnota}"></span> → <b th:text="${x.novaHodnota}"></b></td>
+                        <td style="max-width: 360px" th:text="${x.dovod}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(zaznamy)}"><td colspan="6" class="text-center text-muted py-4">Zatiaľ žiadne zmeny</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

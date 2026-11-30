@@ -1,0 +1,1330 @@
+{
+  "mappings": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": [
+          {
+            "login": "student1",
+            "meno": "Anna",
+            "priezvisko": "Študentová",
+            "rocnik": 4,
+            "vsp": 1.4,
+            "program": "Hospodárska informatika",
+            "email": "student1@student.euba.sk"
+          },
+          {
+            "login": "student2",
+            "meno": "Boris",
+            "priezvisko": "Novák",
+            "rocnik": 3,
+            "vsp": 1.85,
+            "program": "Medzinárodný obchod",
+            "email": "student2@student.euba.sk"
+          },
+          {
+            "login": "student3",
+            "meno": "Cyril",
+            "priezvisko": "Horváth",
+            "rocnik": 3,
+            "vsp": 2.65,
+            "program": "Účtovníctvo a audítorstvo",
+            "email": "student3@student.euba.sk"
+          },
+          {
+            "login": "jana.kovacova",
+            "meno": "Jana",
+            "priezvisko": "Kováčová",
+            "rocnik": 4,
+            "vsp": 2.97,
+            "program": "Ekonomika a manažment podniku",
+            "email": "jana.kovacova@student.euba.sk"
+          },
+          {
+            "login": "lucia.horvathova",
+            "meno": "Lucia",
+            "priezvisko": "Horváthová",
+            "rocnik": 2,
+            "vsp": 1.4,
+            "program": "Manažment",
+            "email": "lucia.horvathova@student.euba.sk"
+          },
+          {
+            "login": "katarina.vargova",
+            "meno": "Katarína",
+            "priezvisko": "Vargová",
+            "rocnik": 4,
+            "vsp": 2.17,
+            "program": "Účtovníctvo a audítorstvo",
+            "email": "katarina.vargova@student.euba.sk"
+          },
+          {
+            "login": "maria.tothova",
+            "meno": "Mária",
+            "priezvisko": "Tóthová",
+            "rocnik": 2,
+            "vsp": 1.43,
+            "program": "Ekonomika a manažment podniku",
+            "email": "maria.tothova@student.euba.sk"
+          },
+          {
+            "login": "zuzana.nagyova",
+            "meno": "Zuzana",
+            "priezvisko": "Nagyová",
+            "rocnik": 2,
+            "vsp": 1.72,
+            "program": "Ekonomika a manažment podniku",
+            "email": "zuzana.nagyova@student.euba.sk"
+          },
+          {
+            "login": "simona.baloghova",
+            "meno": "Simona",
+            "priezvisko": "Baloghová",
+            "rocnik": 2,
+            "vsp": 2.61,
+            "program": "Manažment",
+            "email": "simona.baloghova@student.euba.sk"
+          },
+          {
+            "login": "veronika.szaboova",
+            "meno": "Veronika",
+            "priezvisko": "Szabóová",
+            "rocnik": 3,
+            "vsp": 2.25,
+            "program": "Hospodárska informatika",
+            "email": "veronika.szaboova@student.euba.sk"
+          },
+          {
+            "login": "natalia.molnarova",
+            "meno": "Natália",
+            "priezvisko": "Molnárová",
+            "rocnik": 5,
+            "vsp": 1.33,
+            "program": "Účtovníctvo a audítorstvo",
+            "email": "natalia.molnarova@student.euba.sk"
+          },
+          {
+            "login": "kristina.lukacova",
+            "meno": "Kristína",
+            "priezvisko": "Lukáčová",
+            "rocnik": 2,
+            "vsp": 2.14,
+            "program": "Medzinárodný obchod",
+            "email": "kristina.lukacova@student.euba.sk"
+          },
+          {
+            "login": "petra.simkova",
+            "meno": "Petra",
+            "priezvisko": "Šimková",
+            "rocnik": 4,
+            "vsp": 1.95,
+            "program": "Manažment",
+            "email": "petra.simkova@student.euba.sk"
+          },
+          {
+            "login": "barbora.kollarova",
+            "meno": "Barbora",
+            "priezvisko": "Kollárová",
+            "rocnik": 4,
+            "vsp": 2.14,
+            "program": "Medzinárodný obchod",
+            "email": "barbora.kollarova@student.euba.sk"
+          },
+          {
+            "login": "michaela.novotna",
+            "meno": "Michaela",
+            "priezvisko": "Novotná",
+            "rocnik": 2,
+            "vsp": 2.17,
+            "program": "Účtovníctvo a audítorstvo",
+            "email": "michaela.novotna@student.euba.sk"
+          },
+          {
+            "login": "dominika.markova",
+            "meno": "Dominika",
+            "priezvisko": "Marková",
+            "rocnik": 4,
+            "vsp": 1.46,
+            "program": "Manažment",
+            "email": "dominika.markova@student.euba.sk"
+          },
+          {
+            "login": "laura.krajcirova",
+            "meno": "Laura",
+            "priezvisko": "Krajčírová",
+            "rocnik": 2,
+            "vsp": 2.23,
+            "program": "Verejná správa a regionálny rozvoj",
+            "email": "laura.krajcirova@student.euba.sk"
+          },
+          {
+            "login": "ema.hudakova",
+            "meno": "Ema",
+            "priezvisko": "Hudáková",
+            "rocnik": 5,
+            "vsp": 2.5,
+            "program": "Verejná správa a regionálny rozvoj",
+            "email": "ema.hudakova@student.euba.sk"
+          },
+          {
+            "login": "nikola.urbanova",
+            "meno": "Nikola",
+            "priezvisko": "Urbanová",
+            "rocnik": 5,
+            "vsp": 1.88,
+            "program": "Účtovníctvo a audítorstvo",
+            "email": "nikola.urbanova@student.euba.sk"
+          },
+          {
+            "login": "tereza.kucerova",
+            "meno": "Tereza",
+            "priezvisko": "Kučerová",
+            "rocnik": 3,
+            "vsp": 2.36,
+            "program": "Účtovníctvo a audítorstvo",
+            "email": "tereza.kucerova@student.euba.sk"
+          },
+          {
+            "login": "viktoria.benkova",
+            "meno": "Viktória",
+            "priezvisko": "Benková",
+            "rocnik": 2,
+            "vsp": 2.16,
+            "program": "Verejná správa a regionálny rozvoj",
+            "email": "viktoria.benkova@student.euba.sk"
+          },
+          {
+            "login": "alexandra.hrusovska",
+            "meno": "Alexandra",
+            "priezvisko": "Hrušovská",
+            "rocnik": 4,
+            "vsp": 2.41,
+            "program": "Financie, bankovníctvo a investovanie",
+            "email": "alexandra.hrusovska@student.euba.sk"
+          },
+          {
+            "login": "sofia.ondrejkova",
+            "meno": "Sofia",
+            "priezvisko": "Ondrejková",
+            "rocnik": 2,
+            "vsp": 1.5,
+            "program": "Ekonomika a manažment podniku",
+            "email": "sofia.ondrejkova@student.euba.sk"
+          },
+          {
+            "login": "martin.polak",
+            "meno": "Martin",
+            "priezvisko": "Polák",
+            "rocnik": 3,
+            "vsp": 2.46,
+            "program": "Medzinárodný obchod",
+            "email": "martin.polak@student.euba.sk"
+          },
+          {
+            "login": "tomas.varga",
+            "meno": "Tomáš",
+            "priezvisko": "Varga",
+            "rocnik": 5,
+            "vsp": 1.96,
+            "program": "Manažment",
+            "email": "tomas.varga@student.euba.sk"
+          },
+          {
+            "login": "jakub.toth",
+            "meno": "Jakub",
+            "priezvisko": "Tóth",
+            "rocnik": 4,
+            "vsp": 1.86,
+            "program": "Marketingový manažment",
+            "email": "jakub.toth@student.euba.sk"
+          },
+          {
+            "login": "michal.nagy",
+            "meno": "Michal",
+            "priezvisko": "Nagy",
+            "rocnik": 5,
+            "vsp": 2.17,
+            "program": "Verejná správa a regionálny rozvoj",
+            "email": "michal.nagy@student.euba.sk"
+          },
+          {
+            "login": "lukas.balaz",
+            "meno": "Lukáš",
+            "priezvisko": "Baláž",
+            "rocnik": 2,
+            "vsp": 2.64,
+            "program": "Financie, bankovníctvo a investovanie",
+            "email": "lukas.balaz@student.euba.sk"
+          },
+          {
+            "login": "peter.molnar",
+            "meno": "Peter",
+            "priezvisko": "Molnár",
+            "rocnik": 5,
+            "vsp": 2.36,
+            "program": "Manažment",
+            "email": "peter.molnar@student.euba.sk"
+          },
+          {
+            "login": "samuel.lukac",
+            "meno": "Samuel",
+            "priezvisko": "Lukáč",
+            "rocnik": 2,
+            "vsp": 2.42,
+            "program": "Financie, bankovníctvo a investovanie",
+            "email": "samuel.lukac@student.euba.sk"
+          },
+          {
+            "login": "adam.simko",
+            "meno": "Adam",
+            "priezvisko": "Šimko",
+            "rocnik": 5,
+            "vsp": 1.78,
+            "program": "Ekonomika a manažment podniku",
+            "email": "adam.simko@student.euba.sk"
+          },
+          {
+            "login": "filip.kollar",
+            "meno": "Filip",
+            "priezvisko": "Kollár",
+            "rocnik": 4,
+            "vsp": 1.22,
+            "program": "Verejná správa a regionálny rozvoj",
+            "email": "filip.kollar@student.euba.sk"
+          },
+          {
+            "login": "matej.novotny",
+            "meno": "Matej",
+            "priezvisko": "Novotný",
+            "rocnik": 4,
+            "vsp": 1.6,
+            "program": "Manažment",
+            "email": "matej.novotny@student.euba.sk"
+          },
+          {
+            "login": "david.marko",
+            "meno": "Dávid",
+            "priezvisko": "Marko",
+            "rocnik": 5,
+            "vsp": 1.36,
+            "program": "Financie, bankovníctvo a investovanie",
+            "email": "david.marko@student.euba.sk"
+          },
+          {
+            "login": "patrik.krajcir",
+            "meno": "Patrik",
+            "priezvisko": "Krajčír",
+            "rocnik": 3,
+            "vsp": 2.43,
+            "program": "Ekonomika a manažment podniku",
+            "email": "patrik.krajcir@student.euba.sk"
+          },
+          {
+            "login": "marek.hudak",
+            "meno": "Marek",
+            "priezvisko": "Hudák",
+            "rocnik": 5,
+            "vsp": 2.85,
+            "program": "Verejná správa a regionálny rozvoj",
+            "email": "marek.hudak@student.euba.sk"
+          },
+          {
+            "login": "daniel.urban",
+            "meno": "Daniel",
+            "priezvisko": "Urban",
+            "rocnik": 2,
+            "vsp": 1.6,
+            "program": "Ekonomika a manažment podniku",
+            "email": "daniel.urban@student.euba.sk"
+          },
+          {
+            "login": "simon.kucera",
+            "meno": "Šimon",
+            "priezvisko": "Kučera",
+            "rocnik": 4,
+            "vsp": 2.75,
+            "program": "Ekonomika a manažment podniku",
+            "email": "simon.kucera@student.euba.sk"
+          },
+          {
+            "login": "erik.benko",
+            "meno": "Erik",
+            "priezvisko": "Benko",
+            "rocnik": 4,
+            "vsp": 2.37,
+            "program": "Marketingový manažment",
+            "email": "erik.benko@student.euba.sk"
+          },
+          {
+            "login": "richard.hruska",
+            "meno": "Richard",
+            "priezvisko": "Hruška",
+            "rocnik": 5,
+            "vsp": 3.01,
+            "program": "Medzinárodný obchod",
+            "email": "richard.hruska@student.euba.sk"
+          },
+          {
+            "login": "oliver.ondrejka",
+            "meno": "Oliver",
+            "priezvisko": "Ondrejka",
+            "rocnik": 2,
+            "vsp": 1.62,
+            "program": "Účtovníctvo a audítorstvo",
+            "email": "oliver.ondrejka@student.euba.sk"
+          },
+          {
+            "login": "juraj.sedlak",
+            "meno": "Juraj",
+            "priezvisko": "Sedlák",
+            "rocnik": 3,
+            "vsp": 1.16,
+            "program": "Medzinárodný obchod",
+            "email": "juraj.sedlak@student.euba.sk"
+          },
+          {
+            "login": "andrej.mraz",
+            "meno": "Andrej",
+            "priezvisko": "Mráz",
+            "rocnik": 4,
+            "vsp": 1.78,
+            "program": "Medzinárodný obchod",
+            "email": "andrej.mraz@student.euba.sk"
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/programs"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": [
+          "Hospodárska informatika",
+          "Manažment",
+          "Medzinárodný obchod",
+          "Účtovníctvo a audítorstvo",
+          "Financie, bankovníctvo a investovanie",
+          "Marketingový manažment",
+          "Ekonomika a manažment podniku",
+          "Verejná správa a regionálny rozvoj"
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/student1"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "student1",
+          "meno": "Anna",
+          "priezvisko": "Študentová",
+          "rocnik": 4,
+          "vsp": 1.4,
+          "program": "Hospodárska informatika",
+          "email": "student1@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/student2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "student2",
+          "meno": "Boris",
+          "priezvisko": "Novák",
+          "rocnik": 3,
+          "vsp": 1.85,
+          "program": "Medzinárodný obchod",
+          "email": "student2@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/student3"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "student3",
+          "meno": "Cyril",
+          "priezvisko": "Horváth",
+          "rocnik": 3,
+          "vsp": 2.65,
+          "program": "Účtovníctvo a audítorstvo",
+          "email": "student3@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/jana.kovacova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "jana.kovacova",
+          "meno": "Jana",
+          "priezvisko": "Kováčová",
+          "rocnik": 4,
+          "vsp": 2.97,
+          "program": "Ekonomika a manažment podniku",
+          "email": "jana.kovacova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/lucia.horvathova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "lucia.horvathova",
+          "meno": "Lucia",
+          "priezvisko": "Horváthová",
+          "rocnik": 2,
+          "vsp": 1.4,
+          "program": "Manažment",
+          "email": "lucia.horvathova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/katarina.vargova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "katarina.vargova",
+          "meno": "Katarína",
+          "priezvisko": "Vargová",
+          "rocnik": 4,
+          "vsp": 2.17,
+          "program": "Účtovníctvo a audítorstvo",
+          "email": "katarina.vargova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/maria.tothova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "maria.tothova",
+          "meno": "Mária",
+          "priezvisko": "Tóthová",
+          "rocnik": 2,
+          "vsp": 1.43,
+          "program": "Ekonomika a manažment podniku",
+          "email": "maria.tothova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/zuzana.nagyova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "zuzana.nagyova",
+          "meno": "Zuzana",
+          "priezvisko": "Nagyová",
+          "rocnik": 2,
+          "vsp": 1.72,
+          "program": "Ekonomika a manažment podniku",
+          "email": "zuzana.nagyova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/simona.baloghova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "simona.baloghova",
+          "meno": "Simona",
+          "priezvisko": "Baloghová",
+          "rocnik": 2,
+          "vsp": 2.61,
+          "program": "Manažment",
+          "email": "simona.baloghova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/veronika.szaboova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "veronika.szaboova",
+          "meno": "Veronika",
+          "priezvisko": "Szabóová",
+          "rocnik": 3,
+          "vsp": 2.25,
+          "program": "Hospodárska informatika",
+          "email": "veronika.szaboova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/natalia.molnarova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "natalia.molnarova",
+          "meno": "Natália",
+          "priezvisko": "Molnárová",
+          "rocnik": 5,
+          "vsp": 1.33,
+          "program": "Účtovníctvo a audítorstvo",
+          "email": "natalia.molnarova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/kristina.lukacova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "kristina.lukacova",
+          "meno": "Kristína",
+          "priezvisko": "Lukáčová",
+          "rocnik": 2,
+          "vsp": 2.14,
+          "program": "Medzinárodný obchod",
+          "email": "kristina.lukacova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/petra.simkova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "petra.simkova",
+          "meno": "Petra",
+          "priezvisko": "Šimková",
+          "rocnik": 4,
+          "vsp": 1.95,
+          "program": "Manažment",
+          "email": "petra.simkova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/barbora.kollarova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "barbora.kollarova",
+          "meno": "Barbora",
+          "priezvisko": "Kollárová",
+          "rocnik": 4,
+          "vsp": 2.14,
+          "program": "Medzinárodný obchod",
+          "email": "barbora.kollarova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/michaela.novotna"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "michaela.novotna",
+          "meno": "Michaela",
+          "priezvisko": "Novotná",
+          "rocnik": 2,
+          "vsp": 2.17,
+          "program": "Účtovníctvo a audítorstvo",
+          "email": "michaela.novotna@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/dominika.markova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "dominika.markova",
+          "meno": "Dominika",
+          "priezvisko": "Marková",
+          "rocnik": 4,
+          "vsp": 1.46,
+          "program": "Manažment",
+          "email": "dominika.markova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/laura.krajcirova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "laura.krajcirova",
+          "meno": "Laura",
+          "priezvisko": "Krajčírová",
+          "rocnik": 2,
+          "vsp": 2.23,
+          "program": "Verejná správa a regionálny rozvoj",
+          "email": "laura.krajcirova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/ema.hudakova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "ema.hudakova",
+          "meno": "Ema",
+          "priezvisko": "Hudáková",
+          "rocnik": 5,
+          "vsp": 2.5,
+          "program": "Verejná správa a regionálny rozvoj",
+          "email": "ema.hudakova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/nikola.urbanova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "nikola.urbanova",
+          "meno": "Nikola",
+          "priezvisko": "Urbanová",
+          "rocnik": 5,
+          "vsp": 1.88,
+          "program": "Účtovníctvo a audítorstvo",
+          "email": "nikola.urbanova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/tereza.kucerova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "tereza.kucerova",
+          "meno": "Tereza",
+          "priezvisko": "Kučerová",
+          "rocnik": 3,
+          "vsp": 2.36,
+          "program": "Účtovníctvo a audítorstvo",
+          "email": "tereza.kucerova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/viktoria.benkova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "viktoria.benkova",
+          "meno": "Viktória",
+          "priezvisko": "Benková",
+          "rocnik": 2,
+          "vsp": 2.16,
+          "program": "Verejná správa a regionálny rozvoj",
+          "email": "viktoria.benkova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/alexandra.hrusovska"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "alexandra.hrusovska",
+          "meno": "Alexandra",
+          "priezvisko": "Hrušovská",
+          "rocnik": 4,
+          "vsp": 2.41,
+          "program": "Financie, bankovníctvo a investovanie",
+          "email": "alexandra.hrusovska@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/sofia.ondrejkova"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "sofia.ondrejkova",
+          "meno": "Sofia",
+          "priezvisko": "Ondrejková",
+          "rocnik": 2,
+          "vsp": 1.5,
+          "program": "Ekonomika a manažment podniku",
+          "email": "sofia.ondrejkova@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/martin.polak"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "martin.polak",
+          "meno": "Martin",
+          "priezvisko": "Polák",
+          "rocnik": 3,
+          "vsp": 2.46,
+          "program": "Medzinárodný obchod",
+          "email": "martin.polak@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/tomas.varga"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "tomas.varga",
+          "meno": "Tomáš",
+          "priezvisko": "Varga",
+          "rocnik": 5,
+          "vsp": 1.96,
+          "program": "Manažment",
+          "email": "tomas.varga@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/jakub.toth"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "jakub.toth",
+          "meno": "Jakub",
+          "priezvisko": "Tóth",
+          "rocnik": 4,
+          "vsp": 1.86,
+          "program": "Marketingový manažment",
+          "email": "jakub.toth@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/michal.nagy"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "michal.nagy",
+          "meno": "Michal",
+          "priezvisko": "Nagy",
+          "rocnik": 5,
+          "vsp": 2.17,
+          "program": "Verejná správa a regionálny rozvoj",
+          "email": "michal.nagy@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/lukas.balaz"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "lukas.balaz",
+          "meno": "Lukáš",
+          "priezvisko": "Baláž",
+          "rocnik": 2,
+          "vsp": 2.64,
+          "program": "Financie, bankovníctvo a investovanie",
+          "email": "lukas.balaz@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/peter.molnar"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "peter.molnar",
+          "meno": "Peter",
+          "priezvisko": "Molnár",
+          "rocnik": 5,
+          "vsp": 2.36,
+          "program": "Manažment",
+          "email": "peter.molnar@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/samuel.lukac"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "samuel.lukac",
+          "meno": "Samuel",
+          "priezvisko": "Lukáč",
+          "rocnik": 2,
+          "vsp": 2.42,
+          "program": "Financie, bankovníctvo a investovanie",
+          "email": "samuel.lukac@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/adam.simko"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "adam.simko",
+          "meno": "Adam",
+          "priezvisko": "Šimko",
+          "rocnik": 5,
+          "vsp": 1.78,
+          "program": "Ekonomika a manažment podniku",
+          "email": "adam.simko@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/filip.kollar"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "filip.kollar",
+          "meno": "Filip",
+          "priezvisko": "Kollár",
+          "rocnik": 4,
+          "vsp": 1.22,
+          "program": "Verejná správa a regionálny rozvoj",
+          "email": "filip.kollar@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/matej.novotny"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "matej.novotny",
+          "meno": "Matej",
+          "priezvisko": "Novotný",
+          "rocnik": 4,
+          "vsp": 1.6,
+          "program": "Manažment",
+          "email": "matej.novotny@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/david.marko"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "david.marko",
+          "meno": "Dávid",
+          "priezvisko": "Marko",
+          "rocnik": 5,
+          "vsp": 1.36,
+          "program": "Financie, bankovníctvo a investovanie",
+          "email": "david.marko@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/patrik.krajcir"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "patrik.krajcir",
+          "meno": "Patrik",
+          "priezvisko": "Krajčír",
+          "rocnik": 3,
+          "vsp": 2.43,
+          "program": "Ekonomika a manažment podniku",
+          "email": "patrik.krajcir@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/marek.hudak"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "marek.hudak",
+          "meno": "Marek",
+          "priezvisko": "Hudák",
+          "rocnik": 5,
+          "vsp": 2.85,
+          "program": "Verejná správa a regionálny rozvoj",
+          "email": "marek.hudak@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/daniel.urban"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "daniel.urban",
+          "meno": "Daniel",
+          "priezvisko": "Urban",
+          "rocnik": 2,
+          "vsp": 1.6,
+          "program": "Ekonomika a manažment podniku",
+          "email": "daniel.urban@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/simon.kucera"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "simon.kucera",
+          "meno": "Šimon",
+          "priezvisko": "Kučera",
+          "rocnik": 4,
+          "vsp": 2.75,
+          "program": "Ekonomika a manažment podniku",
+          "email": "simon.kucera@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/erik.benko"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "erik.benko",
+          "meno": "Erik",
+          "priezvisko": "Benko",
+          "rocnik": 4,
+          "vsp": 2.37,
+          "program": "Marketingový manažment",
+          "email": "erik.benko@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/richard.hruska"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "richard.hruska",
+          "meno": "Richard",
+          "priezvisko": "Hruška",
+          "rocnik": 5,
+          "vsp": 3.01,
+          "program": "Medzinárodný obchod",
+          "email": "richard.hruska@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/oliver.ondrejka"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "oliver.ondrejka",
+          "meno": "Oliver",
+          "priezvisko": "Ondrejka",
+          "rocnik": 2,
+          "vsp": 1.62,
+          "program": "Účtovníctvo a audítorstvo",
+          "email": "oliver.ondrejka@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/juraj.sedlak"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "juraj.sedlak",
+          "meno": "Juraj",
+          "priezvisko": "Sedlák",
+          "rocnik": 3,
+          "vsp": 1.16,
+          "program": "Medzinárodný obchod",
+          "email": "juraj.sedlak@student.euba.sk"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/api/students/andrej.mraz"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "jsonBody": {
+          "login": "andrej.mraz",
+          "meno": "Andrej",
+          "priezvisko": "Mráz",
+          "rocnik": 4,
+          "vsp": 1.78,
+          "program": "Medzinárodný obchod",
+          "email": "andrej.mraz@student.euba.sk"
+        }
+      }
+    }
+  ]
+}

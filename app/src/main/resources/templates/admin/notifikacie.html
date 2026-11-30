@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Odoslané notifikácie')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments :: sidebar('admin')}"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>Odoslané notifikácie</h1>
+                <p>Záznam o odoslaní správ pri zmene stavu žiadostí a odvolaní. V prototype sa správy reálne neodosielajú.</p>
+            </div>
+        </div>
+
+        <div class="card-x">
+            <div class="card-head"><h2>Notifikácie</h2><small th:text="${#lists.size(notifikacie)} + ' správ'"></small></div>
+            <div class="table-wrap">
+                <table class="table table-x">
+                    <thead><tr><th>Kedy</th><th>Študent</th><th>Kanál</th><th>Správa</th><th>Stav</th></tr></thead>
+                    <tbody>
+                    <tr th:each="n : ${notifikacie}">
+                        <td class="text-nowrap" th:text="${#temporals.format(n.cas, 'd. M. yyyy HH:mm')}"></td>
+                        <td><b th:text="${n.ziadost.student.celeMeno}"></b><span class="sub" th:text="${n.ziadost.student.email}"></span></td>
+                        <td class="text-nowrap"><i class="bi me-1" th:classappend="${n.kanal.ikona}"></i><span th:text="${n.kanal.nazov}"></span></td>
+                        <td th:text="${n.text}"></td>
+                        <td><span class="pill pill-prijata">Odoslaná</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

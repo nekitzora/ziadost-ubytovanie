@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Obdobie podávania')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments :: sidebar('admin')}"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>Obdobie podávania</h1>
+                <p>Mimo nastaveného obdobia systém žiadosti neprijme.</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments :: flash}"></div>
+
+        <div class="row g-3">
+            <div class="col-lg-5">
+                <form class="card-x mb-3" method="post" th:action="@{/admin/obdobie}" th:if="${aktualne}">
+                    <div class="card-head"><h2>Aktuálne obdobie</h2>
+                        <span class="pill" th:classappend="${aktualne.otvorene} ? 'pill-otvorene' : 'pill-uzavrete'" th:text="${aktualne.otvorene} ? 'otvorené' : 'uzavreté'"></span></div>
+                    <div class="card-body-x">
+                        <input type="hidden" name="id" th:value="${aktualne.id}">
+                        <label class="form-label" for="rok1">Akademický rok</label>
+                        <input class="form-control mb-3" id="rok1" name="akademickyRok" th:value="${aktualne.akademickyRok}">
+                        <div class="row g-2">
+                            <div class="col-6"><label class="form-label" for="zac1">Začiatok</label>
+                                <input type="date" class="form-control" id="zac1" name="zaciatok" th:value="${aktualne.zaciatok}"></div>
+                            <div class="col-6"><label class="form-label" for="kon1">Koniec</label>
+                                <input type="date" class="form-control" id="kon1" name="koniec" th:value="${aktualne.koniec}"></div>
+                        </div>
+                    </div>
+                    <div class="card-head" style="border-top: 1px solid var(--line); border-bottom: 0;">
+                        <span class="hint" th:text="'Naposledy nastavil ' + ${aktualne.nastavil != null ? aktualne.nastavil.celeMeno : '—'}"></span>
+                        <button class="btn btn-primary">Uložiť zmeny</button>
+                    </div>
+                </form>
+
+                <form class="card-x" method="post" th:action="@{/admin/obdobie}">
+                    <div class="card-head"><h2>Nové obdobie</h2></div>
+                    <div class="card-body-x">
+                        <label class="form-label" for="rok2">Akademický rok</label>
+                        <input class="form-control mb-3" id="rok2" name="akademickyRok" placeholder="napr. 2027/2028">
+                        <div class="row g-2">
+                            <div class="col-6"><label class="form-label" for="zac2">Začiatok</label>
+                                <input type="date" class="form-control" id="zac2" name="zaciatok"></div>
+                            <div class="col-6"><label class="form-label" for="kon2">Koniec</label>
+                                <input type="date" class="form-control" id="kon2" name="koniec"></div>
+                        </div>
+                    </div>
+                    <div class="card-head" style="border-top: 1px solid var(--line); border-bottom: 0;">
+                        <span class="hint">Obdobie s najneskorším začiatkom sa stane aktuálnym.</span>
+                        <button class="btn btn-outline-primary">Vytvoriť</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="card-x">
+                    <div class="card-head"><h2>Všetky obdobia</h2></div>
+                    <div class="table-wrap">
+                        <table class="table table-x">
+                            <thead><tr><th>Akademický rok</th><th>Obdobie</th><th>Stav</th><th class="text-end">Žiadosti</th><th>Nastavil</th></tr></thead>
+                            <tbody>
+                            <tr th:each="o : ${obdobia}">
+                                <td><b th:text="${o.akademickyRok}"></b></td>
+                                <td class="text-nowrap" th:text="${#temporals.format(o.zaciatok, 'd. M. yyyy')} + ' – ' + ${#temporals.format(o.koniec, 'd. M. yyyy')}"></td>
+                                <td><span class="pill" th:classappend="${o.otvorene} ? 'pill-otvorene' : 'pill-uzavrete'"
+                                          th:text="${o.otvorene} ? 'otvorené' : (${o.zaciatok.isAfter(#temporals.createToday())} ? 'pripravované' : 'uzavreté')"></span></td>
+                                <td class="text-end" th:text="${pocty[o.id]}"></td>
+                                <td th:text="${o.nastavil != null} ? ${o.nastavil.celeMeno} : '—'"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

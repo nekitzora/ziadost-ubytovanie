@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Detail žiadosti')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments :: sidebar('admin')}"></aside>
+    <main class="main">
+        <a class="back-link" th:href="@{/admin}"><i class="bi bi-arrow-left"></i>Späť na poradie</a>
+        <div class="page-head">
+            <div>
+                <h1 th:text="${z.meno + ' ' + z.priezvisko}">Študent</h1>
+                <p><span th:text="'Žiadosť č. ' + ${z.id} + ' · ' + ${z.obdobie.akademickyRok} + ' · ' + ${z.student.login}"></span>
+                    <span class="ms-1" th:replace="~{fragments :: stav(${z.stav})}"></span></p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments :: flash}"></div>
+
+        <div class="callout callout-warning mb-3" th:unless="${#sets.isEmpty(rozdiely)}">
+            <i class="bi bi-exclamation-triangle"></i>
+            <div>Niektoré údaje žiadosti sa líšia od AIS. Overte ich a v prípade potreby opravte – každá oprava sa zaznamená.</div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3"><div class="card-x stat"><span class="stat-icon icon-blue"><i class="bi bi-star"></i></span>
+                <div><div class="stat-value" th:text="${#numbers.formatDecimal(z.body, 1, 2, 'COMMA')}">0</div><div class="stat-label">Body</div></div></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="card-x stat"><span class="stat-icon icon-violet"><i class="bi bi-trophy"></i></span>
+                <div><div class="stat-value"><span th:text="${z.poradie} + '.'"></span> <small th:text="'z ' + ${pocet}"></small></div>
+                    <div class="stat-label" th:text="${z.rucnePoradie != null} ? 'Ručne nastavené poradie' : 'Vypočítané poradie'"></div></div></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="card-x stat">
+                <span class="stat-icon" th:classappend="${zmena == null or zmena == 0} ? 'icon-gray' : (${zmena > 0} ? 'icon-green' : 'icon-red')">
+                    <i class="bi" th:classappend="${zmena == null or zmena == 0} ? 'bi-dash-lg' : (${zmena > 0} ? 'bi-arrow-up-right' : 'bi-arrow-down-right')"></i></span>
+                <div><div class="stat-value" th:text="${zmena == null} ? '—' : (${zmena == 0} ? '±0' : (${zmena > 0} ? '+' + ${zmena} : ${zmena}))">0</div>
+                    <div class="stat-label" th:text="${zmenaText}"></div></div></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="card-x stat"><span class="stat-icon icon-amber"><i class="bi bi-calendar-event"></i></span>
+                <div><div class="stat-value fs-5" th:text="${#temporals.format(z.podana, 'd. M. yyyy')}"></div>
+                    <div class="stat-label" th:text="'Podaná o ' + ${#temporals.format(z.podana, 'HH:mm')}"></div></div></div></div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-xl-7">
+                <div class="card-x mb-3">
+                    <div class="card-head"><h2>Údaje žiadosti a AIS</h2><small>Overenie údajov (UC.11)</small></div>
+                    <div class="table-wrap">
+                        <table class="table table-x">
+                            <thead><tr><th>Údaj</th><th>V žiadosti</th><th>V AIS</th><th></th></tr></thead>
+                            <tbody>
+                            <tr th:classappend="${rozdiely.contains('meno')} ? 'diff-row'"><td>Meno</td><td th:text="${z.meno}"></td><td th:text="${ais?.meno}"></td>
+                                <td><i th:if="${rozdiely.contains('meno')}" class="bi bi-exclamation-triangle-fill diff-mark"></i></td></tr>
+                            <tr th:classappend="${rozdiely.contains('priezvisko')} ? 'diff-row'"><td>Priezvisko</td><td th:text="${z.priezvisko}"></td><td th:text="${ais?.priezvisko}"></td>
+                                <td><i th:if="${rozdiely.contains('priezvisko')}" class="bi bi-exclamation-triangle-fill diff-mark"></i></td></tr>
+                            <tr th:classappend="${rozdiely.contains('program')} ? 'diff-row'"><td>Študijný program</td><td th:text="${z.program}"></td><td th:text="${ais?.program}"></td>
+                                <td><i th:if="${rozdiely.contains('program')}" class="bi bi-exclamation-triangle-fill diff-mark"></i></td></tr>
+                            <tr th:classappend="${rozdiely.contains('rocnik')} ? 'diff-row'"><td>Ročník</td><td th:text="${z.rocnik}"></td><td th:text="${ais?.rocnik}"></td>
+                                <td><i th:if="${rozdiely.contains('rocnik')}" class="bi bi-exclamation-triangle-fill diff-mark"></i></td></tr>
+                            <tr th:classappend="${rozdiely.contains('vsp')} ? 'diff-row'"><td>VŠP</td>
+                                <td th:text="${#numbers.formatDecimal(z.vsp, 1, 2, 'COMMA')}"></td>
+                                <td th:text="${ais != null} ? ${#numbers.formatDecimal(ais.vsp, 1, 2, 'COMMA')} : ''"></td>
+                                <td><i th:if="${rozdiely.contains('vsp')}" class="bi bi-exclamation-triangle-fill diff-mark"></i></td></tr>
+                            <tr><td>Rodné číslo</td><td th:text="${z.rodneCislo}"></td><td class="text-muted">AIS neposkytuje</td><td></td></tr>
+                            <tr><td>Vzdialenosť od trvalého bydliska</td><td th:text="${z.vzdialenostKm} + ' km (+' + ${#numbers.formatDecimal(z.bodyZaVzdialenost, 1, 0)} + ' b.)'"></td><td class="text-muted">uvádza študent</td><td></td></tr>
+                            <tr><td>Bonus za sociálne zázemie</td><td th:text="${z.bonusSocialny} ? 'Áno (+20)' : 'Nie'"></td><td class="text-muted">uvádza študent</td><td></td></tr>
+                            <tr><td>Bonus za zdravotný stav</td><td th:text="${z.bonusZdravotny} ? 'Áno (+20)' : 'Nie'"></td><td class="text-muted">uvádza študent</td><td></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card-x mb-3">
+                    <div class="card-head"><h2>Vývoj poradia</h2><small>Denné záznamy o polnoci</small></div>
+                    <div class="card-body-x"><div style="height: 220px"><canvas id="graf"></canvas></div></div>
+                </div>
+
+                <div class="card-x">
+                    <div class="card-head"><h2>Záznamy o zmenách</h2><small th:text="'Počet: ' + ${#lists.size(zaznamy)}"></small></div>
+                    <div class="table-wrap" th:unless="${#lists.isEmpty(zaznamy)}">
+                        <table class="table table-x">
+                            <thead><tr><th>Kedy</th><th>Kto</th><th>Údaj</th><th>Zmena</th><th>Dôvod</th></tr></thead>
+                            <tbody>
+                            <tr th:each="x : ${zaznamy}">
+                                <td class="text-nowrap" th:text="${#temporals.format(x.cas, 'd. M. yyyy HH:mm')}"></td>
+                                <td th:text="${x.administrator.celeMeno}"></td>
+                                <td th:text="${x.udaj}"></td>
+                                <td class="text-nowrap"><span class="text-muted" th:text="${x.povodnaHodnota}"></span> → <b th:text="${x.novaHodnota}"></b></td>
+                                <td th:text="${x.dovod}"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="card-body-x text-muted mb-0" th:if="${#lists.isEmpty(zaznamy)}">Údaje ani poradie tejto žiadosti neboli ručne zmenené.</p>
+                </div>
+            </div>
+
+            <div class="col-xl-5">
+                <div class="card-x mb-3">
+                    <div class="card-head"><h2>Rozhodnutie</h2></div>
+                    <div class="card-body-x">
+                        <form th:if="${z.stav.name() == 'PODANA'}" method="post" th:action="@{/admin/ziadost/{id}/rozhodnutie(id=${z.id})}">
+                            <p class="text-muted">Systém o žiadosti nerozhoduje automaticky. Rozhodnite podľa poradia a kapacity ŠD.</p>
+                            <div class="d-flex gap-2">
+                                <button name="stav" value="PRIJATA" class="btn btn-success flex-grow-1" onclick="return confirm('Prijať žiadosť?')">
+                                    <i class="bi bi-check-lg me-1"></i>Prijať</button>
+                                <button name="stav" value="ZAMIETNUTA" class="btn btn-outline-danger flex-grow-1" onclick="return confirm('Zamietnuť žiadosť?')">
+                                    <i class="bi bi-x-lg me-1"></i>Zamietnuť</button>
+                            </div>
+                        </form>
+                        <dl class="kv" th:unless="${z.stav.name() == 'PODANA'}">
+                            <dt>Výsledok</dt><dd><span th:replace="~{fragments :: stav(${z.stav})}"></span></dd>
+                            <dt>Rozhodnuté</dt><dd th:text="${#temporals.format(z.rozhodnuta, 'd. M. yyyy HH:mm')}"></dd>
+                            <dt>Rozhodol</dt><dd th:text="${z.rozhodol != null} ? ${z.rozhodol.celeMeno} : '—'"></dd>
+                            <dt>Odvolanie</dt>
+                            <dd><th:block th:if="${z.odvolanie}"><span th:replace="~{fragments :: stav(${z.odvolanie.stav})}"></span></th:block>
+                                <span th:unless="${z.odvolanie}" class="text-muted" th:text="'možné do ' + ${#temporals.format(z.lehotaOdvolania, 'd. M. yyyy')}"></span></dd>
+                        </dl>
+                        <a th:if="${z.odvolanie != null and z.odvolanie.stav.name() == 'PREHODNOCUJE_SA'}" th:href="@{/admin/odvolania}" class="btn btn-sm btn-warning mt-3">Prehodnotiť odvolanie</a>
+                    </div>
+                </div>
+
+                <form class="card-x mb-3" method="post" th:action="@{/admin/ziadost/{id}/oprava(id=${z.id})}">
+                    <div class="card-head"><h2>Opraviť údaj</h2><small>Body a poradie sa prepočítajú</small></div>
+                    <div class="card-body-x">
+                        <div class="row g-2 mb-2">
+                            <div class="col-sm-6"><label class="form-label" for="pole">Údaj</label>
+                                <select class="form-select" id="pole" name="pole">
+                                    <option th:each="p : ${polia}" th:value="${p.key}" th:text="${p.value}"></option>
+                                </select></div>
+                            <div class="col-sm-6"><label class="form-label">Nová hodnota</label>
+                                <input class="form-control hodnota" data-pre="vsp,vzdialenostKm,rocnik,meno,priezvisko" name="hodnota" id="h-text" placeholder="napr. 1,85">
+                                <select class="form-select hodnota d-none" data-pre="program" name="hodnota" disabled>
+                                    <option th:each="p : ${programy}" th:value="${p}" th:text="${p}"></option>
+                                </select>
+                                <select class="form-select hodnota d-none" data-pre="bonusSocialny,bonusZdravotny" name="hodnota" disabled>
+                                    <option value="ano">Áno</option><option value="nie">Nie</option>
+                                </select></div>
+                        </div>
+                        <label class="form-label" for="dovod-oprava">Dôvod zmeny <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="dovod-oprava" name="dovod" rows="2" placeholder="Napr. oprava podľa výpisu z AIS"></textarea>
+                    </div>
+                    <div class="card-head" style="border-top: 1px solid var(--line); border-bottom: 0;">
+                        <span class="hint">Zaznamená sa kto, kedy, pôvodná a nová hodnota.</span>
+                        <button class="btn btn-primary">Uložiť opravu</button>
+                    </div>
+                </form>
+
+                <div class="card-x">
+                    <div class="card-head"><h2>Ručné poradie</h2>
+                        <span th:if="${z.rucnePoradie != null}" class="pill pill-podana no-dot"><i class="bi bi-pin-angle-fill"></i><span th:text="${z.rucnePoradie} + '. miesto'"></span></span></div>
+                    <form class="card-body-x" method="post" th:action="@{/admin/ziadost/{id}/poradie(id=${z.id})}">
+                        <p class="hint mb-3">Ručne nastavené poradie má prednosť pred vypočítaným, kým ho nezrušíte.</p>
+                        <div class="row g-2 mb-2">
+                            <div class="col-sm-4"><label class="form-label" for="poradieNove">Nové poradie</label>
+                                <input type="number" min="1" class="form-control" id="poradieNove" name="poradieNove" th:placeholder="${z.poradie}"></div>
+                            <div class="col-sm-8"><label class="form-label" for="dovod-poradie">Dôvod <span class="text-danger">*</span></label>
+                                <input class="form-control" id="dovod-poradie" name="dovod" placeholder="Napr. rozhodnutie prorektora"></div>
+                        </div>
+                        <div class="d-flex gap-2 justify-content-end">
+                            <button th:if="${z.rucnePoradie != null}" name="zrusit" value="true" class="btn btn-outline-secondary">Zrušiť ručné poradie</button>
+                            <button class="btn btn-primary">Nastaviť poradie</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<th:block th:replace="~{fragments :: graf}"></th:block>
+<script>
+    (function () {
+        const pole = document.getElementById('pole');
+        function prepni() {
+            document.querySelectorAll('.hodnota').forEach(el => {
+                const aktivne = el.dataset.pre.split(',').includes(pole.value);
+                el.classList.toggle('d-none', !aktivne);
+                el.disabled = !aktivne;
+            });
+        }
+        pole.addEventListener('change', prepni);
+        prepni();
+    })();
+</script>
+</body>
+</html>

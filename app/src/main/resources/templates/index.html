@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Prihlásenie')}"></head>
+<body>
+<div class="landing">
+    <div class="card-x landing-card">
+        <div class="landing-hero">
+            <span class="brand-logo"><i class="bi bi-buildings"></i></span>
+            <h1>Žiadosť o ubytovanie v študentskom domove</h1>
+            <p class="lead">Podajte žiadosť elektronicky, sledujte svoje body a poradie a dostávajte upozornenia
+                o rozhodnutí – bez návštevy ubytovacieho oddelenia.</p>
+            <a class="btn btn-primary btn-lg mt-3" th:href="@{/oauth2/authorization/keycloak}">
+                <i class="bi bi-shield-lock me-2"></i>Prihlásiť sa univerzitným účtom</a>
+            <p class="hint mt-3">Prihlásenie zabezpečuje univerzitný autentifikačný systém (Keycloak) a po ňom nasleduje
+                zjednodušené simulované 2FA potvrdenie jedným kliknutím (pre študentov aj administrátorov).
+                Zabudnuté heslo obnoví IT oddelenie univerzity.</p>
+        </div>
+        <div class="landing-side">
+            <h2>Čo systém umožňuje</h2>
+            <div class="feature"><i class="bi bi-file-earmark-check"></i>
+                <div><b>Elektronická žiadosť</b><span>Prospech a ročník sa doplnia automaticky z AIS.</span></div></div>
+            <div class="feature"><i class="bi bi-graph-up-arrow"></i>
+                <div><b>Body a poradie</b><span>Výpočet podľa bodovej tabuľky a zmena poradia oproti predchádzajúcemu dňu.</span></div></div>
+            <div class="feature"><i class="bi bi-chat-left-text"></i>
+                <div><b>Odvolanie</b><span>Do 10 dní od rozhodnutia, s dôvodom zo zoznamu alebo vlastným.</span></div></div>
+            <div class="feature"><i class="bi bi-bell"></i>
+                <div><b>Notifikácie</b><span>E-mailom, push notifikáciou alebo oboma spôsobmi.</span></div></div>
+            <div class="demo-accounts">
+                <b class="text-white d-block mb-2">Testovacie účty (heslo = login)</b>
+                <div><code>student1</code><span>podaná žiadosť, poradie</span></div>
+                <div><code>student2</code><span>bez žiadosti – formulár</span></div>
+                <div><code>student3</code><span>zamietnutá – odvolanie</span></div>
+                <div><code>admin1</code><span>administrátor</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

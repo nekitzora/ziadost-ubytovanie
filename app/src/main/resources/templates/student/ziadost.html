@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Žiadosť')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments :: sidebar('student')}"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>Žiadosť o ubytovanie</h1>
+                <p th:if="${obdobie}">Akademický rok <b th:text="${obdobie.akademickyRok}"></b> · podávanie do
+                    <b th:text="${#temporals.format(obdobie.koniec, 'd. M. yyyy')}"></b></p>
+            </div>
+        </div>
+
+        <div class="card-x empty" th:if="${obdobie == null or !obdobie.otvorene}">
+            <div class="empty-icon"><i class="bi bi-calendar-x"></i></div>
+            <h2>Obdobie podávania žiadostí je uzavreté</h2>
+            <p th:if="${obdobie}" th:text="'Žiadosti na rok ' + ${obdobie.akademickyRok} + ' bolo možné podať od '
+               + ${#temporals.format(obdobie.zaciatok, 'd. M. yyyy')} + ' do ' + ${#temporals.format(obdobie.koniec, 'd. M. yyyy')} + '.'"></p>
+            <div class="callout callout-danger text-start" th:unless="${#lists.isEmpty(chyby)}">
+                <i class="bi bi-exclamation-octagon"></i><span th:text="${chyby[0]}"></span></div>
+        </div>
+
+        <form th:if="${obdobie != null and obdobie.otvorene}" method="post" th:action="@{/student/ziadost}" th:object="${form}" class="row g-3" novalidate>
+            <div class="col-lg-8">
+                <div class="callout callout-danger mb-3" th:unless="${#lists.isEmpty(chyby)}">
+                    <i class="bi bi-exclamation-octagon"></i>
+                    <div><b>Žiadosť sa neuložila</b>
+                        <ul class="mb-0 mt-1 ps-3"><li th:each="c : ${chyby}" th:text="${c}"></li></ul></div>
+                </div>
+
+                <div class="card-x">
+                    <div class="card-body-x">
+                        <div class="section-title">Osobné údaje</div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6"><label class="form-label" for="meno">Meno</label>
+                                <input class="form-control" th:field="*{meno}"></div>
+                            <div class="col-md-6"><label class="form-label" for="priezvisko">Priezvisko</label>
+                                <input class="form-control" th:field="*{priezvisko}"></div>
+                            <div class="col-md-6"><label class="form-label" for="rodneCislo">Rodné číslo</label>
+                                <input class="form-control" th:field="*{rodneCislo}" placeholder="napr. 0153124417" inputmode="numeric">
+                                <div class="hint mt-1">10 číslic, môžete zadať aj s lomkou. Číslo musí byť deliteľné 11.</div></div>
+                            <div class="col-md-6"><label class="form-label" for="program">Študijný program</label>
+                                <select class="form-select" th:field="*{program}">
+                                    <option value="">– vyberte –</option>
+                                    <option th:each="p : ${programy}" th:value="${p}" th:text="${p}"></option>
+                                </select>
+                                <div class="hint mt-1">Zoznam programov pochádza z AIS.</div></div>
+                            <div class="col-md-6"><label class="form-label" for="vzdialenostKm">Vzdialenosť od trvalého bydliska (km)</label>
+                                <input class="form-control" th:field="*{vzdialenostKm}" type="number" min="0" step="1" placeholder="napr. 180" inputmode="numeric">
+                                <div class="hint mt-1">Celé kilometre. 1 km = 1 bod, najviac 100 bodov (100 km a viac).</div></div>
+                        </div>
+
+                        <div class="section-title">Bonusy podľa bodovej tabuľky</div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Poberateľ sociálneho štipendia <span class="text-muted">(+20 b.)</span></label>
+                                <div class="seg">
+                                    <label><input type="radio" th:field="*{bonusSocialny}" value="true">Áno</label>
+                                    <label><input type="radio" th:field="*{bonusSocialny}" value="false">Nie</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Študent so špecifickými potrebami <span class="text-muted">(+20 b.)</span></label>
+                                <div class="seg">
+                                    <label><input type="radio" th:field="*{bonusZdravotny}" value="true">Áno</label>
+                                    <label><input type="radio" th:field="*{bonusZdravotny}" value="false">Nie</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-head" style="border-top: 1px solid var(--line); border-bottom: 0;">
+                        <span class="hint"><i class="bi bi-info-circle me-1"></i>Odoslanú žiadosť už nebude možné upraviť ani stiahnuť. Opravu údajov vykoná administrátor.</span>
+                        <button class="btn btn-primary"><i class="bi bi-send me-1"></i>Odoslať žiadosť</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card-x mb-3">
+                    <div class="card-head"><h2>Doplní sa z AIS</h2><span class="pill pill-vybavene no-dot"><i class="bi bi-lock"></i>automaticky</span></div>
+                    <div class="card-body-x">
+                        <dl class="kv" th:if="${ais}">
+                            <dt>Ročník</dt><dd th:text="${ais.rocnik} + '.'"></dd>
+                            <dt>VŠP za posledný rok</dt><dd th:text="${#numbers.formatDecimal(ais.vsp, 1, 2, 'COMMA')}"></dd>
+                            <dt>Program v AIS</dt><dd th:text="${ais.program}"></dd>
+                        </dl>
+                        <p th:unless="${ais}" class="text-muted mb-0">AIS o vás nemá údaje.</p>
+                    </div>
+                </div>
+                <div class="card-x">
+                    <div class="card-head"><h2>Odhad bodov</h2></div>
+                    <div class="card-body-x">
+                        <div class="calc-row"><span>Za prospech</span><b th:text="${#numbers.formatDecimal(zaProspech, 1, 2, 'COMMA')}"></b></div>
+                        <div class="calc-row"><span>Vzdialenosť od bydliska</span><b id="b-km">0,00</b></div>
+                        <div class="calc-row"><span>Sociálne zázemie</span><b id="b-soc">0,00</b></div>
+                        <div class="calc-row"><span>Zdravotný stav</span><b id="b-zdr">0,00</b></div>
+                        <div class="calc-row total"><span>Spolu</span><b id="b-spolu">0,00</b></div>
+                        <p class="hint mt-3">Konečné body a poradie vypočíta systém po odoslaní žiadosti.</p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+</div>
+<script th:inline="javascript">
+    (function () {
+        const spolu = document.getElementById('b-spolu');
+        if (!spolu) return;
+        const zaProspech = /*[[${zaProspech}]]*/ 0;
+        const bonus = n => document.querySelector('input[name=' + n + ']:checked')?.value === 'true' ? 20 : 0;
+        const fmt = x => x.toFixed(2).replace('.', ',');
+        const kmPole = document.getElementById('vzdialenostKm');
+        function prepocet() {
+            const s = bonus('bonusSocialny'), z = bonus('bonusZdravotny');
+            const km = Math.min(Math.max(parseInt(kmPole.value, 10) || 0, 0), 100);
+            document.getElementById('b-km').textContent = km ? '+' + fmt(km) : '0,00';
+            document.getElementById('b-soc').textContent = s ? '+20,00' : '0,00';
+            document.getElementById('b-zdr').textContent = z ? '+20,00' : '0,00';
+            spolu.textContent = fmt(zaProspech + km + s + z);
+        }
+        document.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', prepocet));
+        kmPole.addEventListener('input', prepocet);
+        prepocet();
+    })();
+</script>
+</body>
+</html>

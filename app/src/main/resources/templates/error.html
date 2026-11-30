@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Chyba')}"></head>
+<body>
+<div class="landing">
+    <div class="card-x empty" style="max-width: 520px; width: 100%;">
+        <div class="empty-icon" style="background: var(--red-soft); color: var(--red);">
+            <i class="bi" th:classappend="${status == 403} ? 'bi-shield-x' : 'bi-exclamation-triangle'"></i>
+        </div>
+        <h2 th:text="${status == 403} ? 'Prístup odmietnutý' : (${status == 404} ? 'Stránka neexistuje' : 'Nastala chyba')">Chyba</h2>
+        <p th:if="${status == 403}">Táto funkcia nie je dostupná pre vašu rolu. Študent vidí iba vlastnú žiadosť, administrátor spravuje žiadosti všetkých študentov.</p>
+        <p th:unless="${status == 403}" th:text="'Kód chyby: ' + ${status}">Kód chyby</p>
+        <a class="btn btn-primary" th:href="@{/}">Späť na úvod</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Notifikácie')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments :: sidebar('student')}"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>Notifikácie</h1>
+                <p>O každej zmene stavu žiadosti alebo odvolania vám pošleme správu do 15 minút.</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments :: flash}"></div>
+
+        <div class="row g-3">
+            <div class="col-lg-5">
+                <form class="card-x" method="post" th:action="@{/student/nastavenia}">
+                    <div class="card-head"><h2>Spôsob doručenia</h2></div>
+                    <div class="card-body-x">
+                        <label class="choice" th:each="k : ${kanaly}">
+                            <input type="radio" name="kanal" th:value="${k.name()}" class="form-check-input"
+                                   th:checked="${student.efektivnyKanal == k}">
+                            <div><b><i class="bi me-1" th:classappend="${k.ikona}"></i><span th:text="${k.nazov}"></span></b>
+                                <small th:if="${k.name() == 'EMAIL'}" th:text="'Na adresu ' + ${student.email}"></small>
+                                <small th:if="${k.name() == 'PUSH'}">Upozornenie v prehliadači</small>
+                                <small th:if="${k.name() == 'OBA'}">E-mail aj upozornenie v prehliadači</small></div>
+                        </label>
+                        <p class="hint" th:if="${student.kanal == null}"><i class="bi bi-info-circle me-1"></i>Kanál ste si zatiaľ nenastavili, preto posielame e-mail.</p>
+                    </div>
+                    <div class="card-head" style="border-top: 1px solid var(--line); border-bottom: 0;">
+                        <span class="hint">SMS notifikácie systém nepodporuje.</span>
+                        <button class="btn btn-primary">Uložiť</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-7">
+                <div class="card-x">
+                    <div class="card-head"><h2>Doručené notifikácie</h2><small th:text="${#lists.size(notifikacie)} + ' správ'"></small></div>
+                    <div class="card-body-x">
+                        <ul class="feed" th:unless="${#lists.isEmpty(notifikacie)}">
+                            <li th:each="n : ${notifikacie}"><i class="bi" th:classappend="${n.kanal.ikona}"></i>
+                                <div><div th:text="${n.text}"></div>
+                                    <small th:text="${#temporals.format(n.cas, 'd. M. yyyy HH:mm')} + ' · ' + ${n.kanal.nazov}"></small></div></li>
+                        </ul>
+                        <p class="text-muted mb-0" th:if="${#lists.isEmpty(notifikacie)}">Zatiaľ nemáte žiadne notifikácie.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Odvolania')}"></head>
+<body>
+<div class="app">
+    <aside th:replace="~{fragments :: sidebar('admin')}"></aside>
+    <main class="main">
+        <div class="page-head">
+            <div>
+                <h1>Odvolania</h1>
+                <p>O odvolaní treba rozhodnúť do 15 pracovných dní od jeho podania.</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments :: flash}"></div>
+
+        <div class="section-title" th:text="'Nevybavené (' + ${#lists.size(nevybavene)} + ')'"></div>
+        <div class="card-x empty mb-4" th:if="${#lists.isEmpty(nevybavene)}">
+            <div class="empty-icon" style="background: var(--green-soft); color: var(--green);"><i class="bi bi-check2-all"></i></div>
+            <h2>Všetky odvolania sú vybavené</h2>
+        </div>
+
+        <div class="card-x mb-3" th:each="o : ${nevybavene}" th:with="z=${o.ziadost}">
+            <div class="card-body-x">
+                <div class="d-flex justify-content-between gap-2 flex-wrap">
+                    <div>
+                        <b class="fs-6" th:text="${z.meno + ' ' + z.priezvisko}"></b>
+                        <span class="sub" th:text="'Žiadosť č. ' + ${z.id} + ' · ' + ${z.obdobie.akademickyRok} + ' · '
+                              + ${#numbers.formatDecimal(z.body, 1, 2, 'COMMA')} + ' b. · ' + ${z.poradie} + '. miesto'"></span>
+                    </div>
+                    <div class="d-flex gap-2 align-items-start">
+                        <span th:replace="~{fragments :: stav(${o.stav})}"></span>
+                        <span th:if="${o.poLehote}" class="pill pill-zamietnuta">Po lehote</span>
+                    </div>
+                </div>
+                <div class="quote" th:text="${o.dovodText}"></div>
+                <div class="d-flex flex-wrap gap-4 small text-muted mb-3">
+                    <span>Rozhodnutie: <b class="text-body" th:text="${z.stav.nazov}"></b>
+                        (<span th:text="${#temporals.format(z.rozhodnuta, 'd. M. yyyy')}"></span>)</span>
+                    <span>Podané: <b class="text-body" th:text="${#temporals.format(o.podane, 'd. M. yyyy HH:mm')}"></b></span>
+                    <span>Rozhodnúť do: <b th:classappend="${o.poLehote} ? 'text-danger' : 'text-body'" th:text="${#temporals.format(o.lehotaVybavenia, 'd. M. yyyy')}"></b></span>
+                </div>
+                <form method="post" th:action="@{/admin/odvolania/{id}(id=${o.id})}" class="d-flex gap-2 flex-wrap">
+                    <button name="vysledok" value="POTVRDENE" class="btn btn-outline-secondary">Potvrdiť pôvodné rozhodnutie</button>
+                    <button name="vysledok" value="ZMENENE" class="btn btn-primary"
+                            th:text="${z.stav.name() == 'ZAMIETNUTA'} ? 'Zmeniť na Prijatá' : 'Zmeniť na Zamietnutá'"></button>
+                    <a th:href="@{/admin/ziadost/{id}(id=${z.id})}" class="btn btn-link">Detail žiadosti</a>
+                </form>
+            </div>
+        </div>
+
+        <div class="section-title mt-4" th:text="'Vybavené (' + ${#lists.size(vybavene)} + ')'"></div>
+        <div class="card-x">
+            <div class="table-wrap">
+                <table class="table table-x">
+                    <thead><tr><th>Študent</th><th>Rok</th><th>Dôvod</th><th>Podané</th><th>Vybavené</th><th>Výsledok</th><th>Prehodnotil</th></tr></thead>
+                    <tbody>
+                    <tr th:each="o : ${vybavene}" class="klik" th:data-href="@{/admin/ziadost/{id}(id=${o.ziadost.id})}" onclick="location.href=this.dataset.href">
+                        <td><b th:text="${o.ziadost.meno + ' ' + o.ziadost.priezvisko}"></b></td>
+                        <td th:text="${o.ziadost.obdobie.akademickyRok}"></td>
+                        <td style="max-width: 320px" th:text="${o.dovodText}"></td>
+                        <td class="text-nowrap" th:text="${#temporals.format(o.podane, 'd. M. yyyy')}"></td>
+                        <td class="text-nowrap" th:text="${#temporals.format(o.vybavene, 'd. M. yyyy')}"></td>
+                        <td><span class="pill no-dot" th:classappend="${o.vysledok.name() == 'ZMENENE'} ? 'pill-prijata' : 'pill-vybavene'" th:text="${o.vysledok.nazov}"></span></td>
+                        <td th:text="${o.prehodnotil != null} ? ${o.prehodnotil.celeMeno} : '—'"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(vybavene)}"><td colspan="7" class="text-center text-muted py-4">Žiadne vybavené odvolania</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

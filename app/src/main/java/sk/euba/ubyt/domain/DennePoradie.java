@@ -1,0 +1,38 @@
+package sk.euba.ubyt.domain;
+
+import java.time.LocalDate;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+// Poradie žiadosti zaznamenané raz denne o polnoci (S.05)
+@Entity
+@Table(uniqueConstraints = @UniqueConstraint(columnNames = {"ziadost_id", "datum"}))
+@Getter
+@Setter
+@NoArgsConstructor
+public class DennePoradie {
+
+    @Id
+    @GeneratedValue
+    private Long id;
+
+    @ManyToOne(optional = false)
+    private Ziadost ziadost;
+
+    private LocalDate datum;
+    private int poradie;
+
+    public DennePoradie(Ziadost ziadost, LocalDate datum, int poradie) {
+        this.ziadost = ziadost;
+        this.datum = datum;
+        this.poradie = poradie;
+    }
+}
