@@ -165,10 +165,18 @@ public class StudentController {
         Student student = pouzivatelia.student(user);
         List<Ziadost> vsetky = ziadosti.findByStudentOrderByPodanaDesc(student);
         Comparator<Ziadost> podlaDatumu = Comparator.comparing(Ziadost::getPodana);
+        // TC.27: pri neplatnom rozsahu dátumov sa nepoužije žiadny filter
+        boolean neplatny = od != null && doDna != null && od.isAfter(doDna);
+        if (neplatny) {
+            model.addAttribute("chyba", "Dátum „od“ musí byť skorší alebo rovnaký ako dátum „do“. Filter sa nepoužil.");
+        }
+        LocalDate odF = neplatny ? null : od;
+        LocalDate doF = neplatny ? null : doDna;
+        String vysF = neplatny ? "" : vysledok;
         List<Ziadost> zaznamy = vsetky.stream()
-                .filter(z -> od == null || !z.getPodana().toLocalDate().isBefore(od))
-                .filter(z -> doDna == null || !z.getPodana().toLocalDate().isAfter(doDna))
-                .filter(z -> vysledok.isEmpty() || z.getStav().name().equals(vysledok))
+                .filter(z -> odF == null || !z.getPodana().toLocalDate().isBefore(odF))
+                .filter(z -> doF == null || !z.getPodana().toLocalDate().isAfter(doF))
+                .filter(z -> vysF.isEmpty() || z.getStav().name().equals(vysF))
                 .sorted("asc".equals(zoradenie) ? podlaDatumu : podlaDatumu.reversed())
                 .toList();
         model.addAttribute("zaznamy", zaznamy);

@@ -5,9 +5,8 @@ import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -23,29 +22,32 @@ import lombok.Setter;
 public class Odvolanie {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_odvolania")
     private Long id;
 
     @OneToOne(optional = false)
-    @JoinColumn(unique = true)
+    @JoinColumn(name = "id_ziadosti", unique = true)
     private Ziadost ziadost;
 
     @ManyToOne
+    @JoinColumn(name = "id_dovodu")
     private DovodOdvolania dovod;
 
-    @Column(length = 1000)
+    @Column(name = "vlastny_dovod", length = 1000)
     private String vlastnyText;
 
-    @Enumerated(EnumType.STRING)
     private StavOdvolania stav;
 
-    @Enumerated(EnumType.STRING)
     private VysledokOdvolania vysledok;
 
+    @Column(name = "datum_podania")
     private LocalDateTime podane;
+    @Column(name = "datum_vybavenia")
     private LocalDateTime vybavene;
 
     @ManyToOne
+    @JoinColumn(name = "login_administratora")
     private Administrator prehodnotil;
 
     public String getDovodText() {

@@ -1,6 +1,7 @@
 package sk.euba.ubyt.web;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -179,14 +180,16 @@ public class AdminController {
 
     @PostMapping("/obdobie")
     public String ulozObdobie(@RequestParam(required = false) Long id, @RequestParam String akademickyRok,
-                              @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate zaciatok,
-                              @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate koniec,
+                              @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime zaciatok,
+                              @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm") LocalDateTime koniec,
                               @AuthenticationPrincipal OidcUser user, RedirectAttributes ra) {
         try {
             adminService.ulozObdobie(id, akademickyRok, zaciatok, koniec, pouzivatelia.administrator(user));
             ra.addFlashAttribute("uspech", "Obdobie podávania bolo uložené.");
         } catch (IllegalArgumentException e) {
             ra.addFlashAttribute("chyba", e.getMessage());
+        } catch (org.springframework.dao.DataIntegrityViolationException e) {
+            ra.addFlashAttribute("chyba", "Obdobie sa prekrýva s iným obdobím alebo pre tento akademický rok už existuje (UC.14 E2).");
         }
         return "redirect:/admin/obdobie";
     }

@@ -1,8 +1,7 @@
 package sk.euba.ubyt.domain;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -15,12 +14,13 @@ import lombok.Setter;
 public class Student {
 
     @Id
+    @Column(name = "login_studenta")
     private String login;
     private String meno;
     private String priezvisko;
     private String email;
 
-    @Enumerated(EnumType.STRING)
+    @Column(name = "kanal_notifikacii")
     private Kanal kanal;   // null = študent si kanál nenastavil
 
     public Student(String login, String meno, String priezvisko, String email) {

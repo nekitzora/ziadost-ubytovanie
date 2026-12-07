@@ -17,7 +17,7 @@ import org.springframework.web.client.RestClientException;
 public class AisClient {
 
     public record AisStudent(String login, String meno, String priezvisko, String email,
-                             int rocnik, double vsp, String program) {}
+                             int rocnik, Double vsp, String program) {}
 
     private final RestClient rest;
 

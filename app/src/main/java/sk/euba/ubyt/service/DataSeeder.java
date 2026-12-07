@@ -113,11 +113,11 @@ public class DataSeeder implements ApplicationRunner {
 
         int rok = dnes.getMonthValue() >= 7 ? dnes.getYear() : dnes.getYear() - 1;
         ObdobiePodavania o2 = obdobia.save(new ObdobiePodavania(akRok(rok - 2),
-                LocalDate.of(rok - 2, 9, 1), LocalDate.of(rok - 2, 10, 31), kovac));
+                LocalDate.of(rok - 2, 9, 1).atStartOfDay(), LocalDate.of(rok - 2, 10, 31).atTime(23, 59), kovac));
         ObdobiePodavania o1 = obdobia.save(new ObdobiePodavania(akRok(rok - 1),
-                LocalDate.of(rok - 1, 9, 1), LocalDate.of(rok - 1, 10, 31), horvathova));
+                LocalDate.of(rok - 1, 9, 1).atStartOfDay(), LocalDate.of(rok - 1, 10, 31).atTime(23, 59), horvathova));
         ObdobiePodavania o0 = obdobia.save(new ObdobiePodavania(akRok(rok),
-                dnes.minusDays(30), dnes.plusDays(21), kovac));
+                dnes.minusDays(30).atStartOfDay(), dnes.plusDays(21).atTime(23, 59), kovac));
 
         minulyRok(o2, 2, 0.4, st, aisMapa);
         minulyRok(o1, 1, 0.6, st, aisMapa);
@@ -136,7 +136,7 @@ public class DataSeeder implements ApplicationRunner {
                 continue;
             }
             double vsp = zaokruhli(Math.max(1.0, Math.min(3.8, a.vsp() + rnd.nextGaussian() * 0.2)));
-            LocalDateTime podana = o.getZaciatok().plusDays(rnd.nextInt(55)).atTime(8 + rnd.nextInt(12), rnd.nextInt(60));
+            LocalDateTime podana = o.getZaciatok().toLocalDate().plusDays(rnd.nextInt(55)).atTime(8 + rnd.nextInt(12), rnd.nextInt(60));
             Ziadost z = ziadost(st.get(a.login()), a, o, rocnik, vsp, podana);
             if (a.login().equals("student1")) {
                 z.setVsp(rokySpat == 2 ? 1.62 : 1.71);
@@ -148,7 +148,7 @@ public class DataSeeder implements ApplicationRunner {
         }
         poradie.prepocitaj(o);
         list.sort(Comparator.comparing(Ziadost::getPoradie));
-        LocalDateTime rozhodnuta = o.getKoniec().plusDays(7).atTime(10, 0);
+        LocalDateTime rozhodnuta = o.getKoniec().toLocalDate().plusDays(7).atTime(10, 0);
         for (int i = 0; i < list.size(); i++) {
             Ziadost z = list.get(i);
             StavZiadosti stav = i < list.size() * 0.6 ? StavZiadosti.PRIJATA : StavZiadosti.ZAMIETNUTA;
@@ -288,7 +288,7 @@ public class DataSeeder implements ApplicationRunner {
         }
     }
 
-    private Ziadost ziadost(Student s, AisStudent a, ObdobiePodavania o, int rocnik, double vsp, LocalDateTime podana) {
+    private Ziadost ziadost(Student s, AisStudent a, ObdobiePodavania o, int rocnik, Double vsp, LocalDateTime podana) {
         Ziadost z = new Ziadost();
         z.setStudent(s);
         z.setObdobie(o);

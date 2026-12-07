@@ -19,6 +19,8 @@ public class NotifikaciaService {
 
     public void odosli(Ziadost ziadost, String text, LocalDateTime cas) {
         for (Kanal kanal : ziadost.getStudent().getEfektivnyKanal().getKanaly()) {
+            // Prototyp odoslanie iba simuluje, preto je výsledok vždy ODOSLANA.
+            // UC.09 E1: pri nedostupnosti e-mailovej alebo push služby by sa zaznamenalo NEODOSLANA.
             notifikacie.save(new Notifikacia(ziadost, kanal, text, cas));
         }
     }

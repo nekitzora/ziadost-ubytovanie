@@ -54,8 +54,8 @@
                             <tr th:classappend="${rozdiely.contains('rocnik')} ? 'diff-row'"><td>Ročník</td><td th:text="${z.rocnik}"></td><td th:text="${ais?.rocnik}"></td>
                                 <td><i th:if="${rozdiely.contains('rocnik')}" class="bi bi-exclamation-triangle-fill diff-mark"></i></td></tr>
                             <tr th:classappend="${rozdiely.contains('vsp')} ? 'diff-row'"><td>VŠP</td>
-                                <td th:text="${#numbers.formatDecimal(z.vsp, 1, 2, 'COMMA')}"></td>
-                                <td th:text="${ais != null} ? ${#numbers.formatDecimal(ais.vsp, 1, 2, 'COMMA')} : ''"></td>
+                                <td th:text="${z.vsp != null} ? ${#numbers.formatDecimal(z.vsp, 1, 2, 'COMMA')} : 'bez VŠP'"></td>
+                                <td th:text="${ais != null} ? (${ais.vsp != null} ? ${#numbers.formatDecimal(ais.vsp, 1, 2, 'COMMA')} : 'bez VŠP') : ''"></td>
                                 <td><i th:if="${rozdiely.contains('vsp')}" class="bi bi-exclamation-triangle-fill diff-mark"></i></td></tr>
                             <tr><td>Rodné číslo</td><td th:text="${z.rodneCislo}"></td><td class="text-muted">AIS neposkytuje</td><td></td></tr>
                             <tr><td>Vzdialenosť od trvalého bydliska</td><td th:text="${z.vzdialenostKm} + ' km (+' + ${#numbers.formatDecimal(z.bodyZaVzdialenost, 1, 0)} + ' b.)'"></td><td class="text-muted">uvádza študent</td><td></td></tr>

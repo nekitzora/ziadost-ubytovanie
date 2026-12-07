@@ -3,7 +3,7 @@ package sk.euba.ubyt;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.lang.reflect.Proxy;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -35,7 +35,7 @@ class ZiadostServiceTest {
         ZiadostService ziadostService = vytvorSluzbu(ulozeneZiadosti, ulozeneNotifikacie);
 
         Student student = new Student("student2", "Boris", "Novák", "student2@student.euba.sk");
-        ObdobiePodavania obdobie = new ObdobiePodavania("2026/2027", LocalDate.now().minusDays(5), LocalDate.now().plusDays(10), null);
+        ObdobiePodavania obdobie = new ObdobiePodavania("2026/2027", LocalDateTime.now().minusDays(5), LocalDateTime.now().plusDays(10), null);
         AisStudent ais = new AisStudent("student2", "Boris", "Novák", "student2@student.euba.sk", 3, 1.85, "Aplikovaná informatika");
 
         ZiadostForm form = new ZiadostForm();
@@ -66,7 +66,7 @@ class ZiadostServiceTest {
     @Test
     void validujOdmietnePorusenePodmienkyS03() {
         Student student = new Student("student1", "Anna", "Študentová", "student1@student.euba.sk");
-        ObdobiePodavania obdobie = new ObdobiePodavania("2026/2027", LocalDate.now().minusDays(5), LocalDate.now().plusDays(10), null);
+        ObdobiePodavania obdobie = new ObdobiePodavania("2026/2027", LocalDateTime.now().minusDays(5), LocalDateTime.now().plusDays(10), null);
 
         Ziadost existujuca = new Ziadost();
         existujuca.setStudent(student);

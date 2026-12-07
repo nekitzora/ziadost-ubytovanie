@@ -9,7 +9,7 @@
             <div>
                 <h1>Žiadosť o ubytovanie</h1>
                 <p th:if="${obdobie}">Akademický rok <b th:text="${obdobie.akademickyRok}"></b> · podávanie do
-                    <b th:text="${#temporals.format(obdobie.koniec, 'd. M. yyyy')}"></b></p>
+                    <b th:text="${#temporals.format(obdobie.koniec, 'd. M. yyyy H:mm')}"></b></p>
             </div>
         </div>
 
@@ -17,7 +17,7 @@
             <div class="empty-icon"><i class="bi bi-calendar-x"></i></div>
             <h2>Obdobie podávania žiadostí je uzavreté</h2>
             <p th:if="${obdobie}" th:text="'Žiadosti na rok ' + ${obdobie.akademickyRok} + ' bolo možné podať od '
-               + ${#temporals.format(obdobie.zaciatok, 'd. M. yyyy')} + ' do ' + ${#temporals.format(obdobie.koniec, 'd. M. yyyy')} + '.'"></p>
+               + ${#temporals.format(obdobie.zaciatok, 'd. M. yyyy')} + ' do ' + ${#temporals.format(obdobie.koniec, 'd. M. yyyy H:mm')} + '.'"></p>
             <div class="callout callout-danger text-start" th:unless="${#lists.isEmpty(chyby)}">
                 <i class="bi bi-exclamation-octagon"></i><span th:text="${chyby[0]}"></span></div>
         </div>
@@ -83,7 +83,7 @@
                     <div class="card-body-x">
                         <dl class="kv" th:if="${ais}">
                             <dt>Ročník</dt><dd th:text="${ais.rocnik} + '.'"></dd>
-                            <dt>VŠP za posledný rok</dt><dd th:text="${#numbers.formatDecimal(ais.vsp, 1, 2, 'COMMA')}"></dd>
+                            <dt>VŠP za posledný rok</dt><dd th:text="${ais.vsp != null} ? ${#numbers.formatDecimal(ais.vsp, 1, 2, 'COMMA')} : 'bez VŠP (1. ročník)'"></dd>
                             <dt>Program v AIS</dt><dd th:text="${ais.program}"></dd>
                         </dl>
                         <p th:unless="${ais}" class="text-muted mb-0">AIS o vás nemá údaje.</p>

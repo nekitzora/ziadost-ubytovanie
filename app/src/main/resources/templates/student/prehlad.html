@@ -10,7 +10,7 @@
                 <h1 th:text="'Dobrý deň, ' + ${student.meno} + '!'">Dobrý deň!</h1>
                 <p th:if="${obdobie}">
                     Akademický rok <b th:text="${obdobie.akademickyRok}"></b> · podávanie žiadostí
-                    <span th:text="${#temporals.format(obdobie.zaciatok, 'd. M.')} + ' – ' + ${#temporals.format(obdobie.koniec, 'd. M. yyyy')}"></span>
+                    <span th:text="${#temporals.format(obdobie.zaciatok, 'd. M.')} + ' – ' + ${#temporals.format(obdobie.koniec, 'd. M. yyyy H:mm')}"></span>
                     <span class="pill ms-1" th:classappend="${obdobie.otvorene} ? 'pill-otvorene' : 'pill-uzavrete'"
                           th:text="${obdobie.otvorene} ? 'otvorené' : 'uzavreté'"></span>
                 </p>
@@ -95,7 +95,7 @@
                 <div class="card-x mb-3" th:if="${ziadost}">
                     <div class="card-head"><h2>Výpočet bodov</h2></div>
                     <div class="card-body-x">
-                        <div class="calc-row"><span>Za prospech <small th:text="'(VŠP ' + ${#numbers.formatDecimal(ziadost.vsp, 1, 2, 'COMMA')} + ')'"></small></span>
+                        <div class="calc-row"><span>Za prospech <small th:text="${ziadost.vsp != null} ? '(VŠP ' + ${#numbers.formatDecimal(ziadost.vsp, 1, 2, 'COMMA')} + ')' : '(bez VŠP)'"></small></span>
                             <b th:text="${#numbers.formatDecimal(ziadost.bodyZaProspech, 1, 2, 'COMMA')}"></b></div>
                         <div class="calc-row"><span>Za vzdialenosť <small th:text="'(' + ${ziadost.vzdialenostKm} + ' km)'"></small></span>
                             <b th:text="'+' + ${#numbers.formatDecimal(ziadost.bodyZaVzdialenost, 1, 2, 'COMMA')}"></b></div>
@@ -112,7 +112,7 @@
                         <dl class="kv" th:if="${ais}">
                             <dt>Študijný program</dt><dd th:text="${ais.program}"></dd>
                             <dt>Ročník</dt><dd th:text="${ais.rocnik} + '.'"></dd>
-                            <dt>VŠP za posledný rok</dt><dd th:text="${#numbers.formatDecimal(ais.vsp, 1, 2, 'COMMA')}"></dd>
+                            <dt>VŠP za posledný rok</dt><dd th:text="${ais.vsp != null} ? ${#numbers.formatDecimal(ais.vsp, 1, 2, 'COMMA')} : 'bez VŠP (1. ročník)'"></dd>
                         </dl>
                         <p th:unless="${ais}" class="text-muted mb-0">AIS momentálne nie je dostupný.</p>
                     </div>

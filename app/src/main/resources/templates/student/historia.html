@@ -12,6 +12,8 @@
             </div>
         </div>
 
+        <div th:replace="~{fragments :: flash}"></div>
+
         <form class="card-x mb-3" method="get" th:action="@{/student/historia}">
             <div class="card-body-x row g-3 align-items-end">
                 <div class="col-sm-6 col-lg-2"><label class="form-label" for="od">Podaná od</label>

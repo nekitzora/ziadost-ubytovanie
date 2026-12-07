@@ -23,7 +23,7 @@
                         <td><b th:text="${n.ziadost.student.celeMeno}"></b><span class="sub" th:text="${n.ziadost.student.email}"></span></td>
                         <td class="text-nowrap"><i class="bi me-1" th:classappend="${n.kanal.ikona}"></i><span th:text="${n.kanal.nazov}"></span></td>
                         <td th:text="${n.text}"></td>
-                        <td><span class="pill pill-prijata">Odoslaná</span></td>
+                        <td><span class="pill" th:classappend="${n.vysledok.name() == 'ODOSLANA'} ? 'pill-prijata' : 'pill-zamietnuta'" th:text="${n.vysledok.nazov}"></span></td>
                     </tr>
                     </tbody>
                 </table>

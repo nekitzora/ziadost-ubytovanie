@@ -11,15 +11,16 @@ public final class BodovaTabulka {
 
     private BodovaTabulka() {}
 
-    public static double zaProspech(double vsp) {
-        return zaokruhli(ZAKLAD - ZA_STUPEN_VSP * (vsp - 1));
+    // UC.03 A2: študent 1. ročníka bez VŠP získa 0,00 bodov za prospech
+    public static double zaProspech(Double vsp) {
+        return vsp == null ? 0.0 : zaokruhli(ZAKLAD - ZA_STUPEN_VSP * (vsp - 1));
     }
 
     public static double zaVzdialenost(int km) {
         return Math.min(Math.max(km, 0), MAX_ZA_VZDIALENOST);
     }
 
-    public static double body(double vsp, int vzdialenostKm, boolean bonusSocialny, boolean bonusZdravotny) {
+    public static double body(Double vsp, int vzdialenostKm, boolean bonusSocialny, boolean bonusZdravotny) {
         return zaokruhli(zaProspech(vsp)
                 + zaVzdialenost(vzdialenostKm)
                 + (bonusSocialny ? BONUS_SOCIALNY : 0)

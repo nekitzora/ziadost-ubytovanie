@@ -1,7 +1,7 @@
 package sk.euba.ubyt.service;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -20,6 +20,7 @@ import sk.euba.ubyt.domain.ZaznamZmeny;
 import sk.euba.ubyt.domain.Ziadost;
 import sk.euba.ubyt.repo.ObdobieRepository;
 import sk.euba.ubyt.repo.ZaznamZmenyRepository;
+import sk.euba.ubyt.repo.ZiadostRepository;
 import sk.euba.ubyt.service.AisClient.AisStudent;
 
 @Service
@@ -41,6 +42,7 @@ public class AdminService {
 
     private final ZaznamZmenyRepository zmeny;
     private final ObdobieRepository obdobia;
+    private final ZiadostRepository ziadosti;
     private final PoradieService poradie;
     private final NotifikaciaService notifikacie;
 
@@ -54,7 +56,10 @@ public class AdminService {
         if (!Objects.equals(z.getPriezvisko(), ais.priezvisko())) r.add("priezvisko");
         if (!Objects.equals(z.getProgram(), ais.program())) r.add("program");
         if (z.getRocnik() != ais.rocnik()) r.add("rocnik");
-        if (Math.abs(z.getVsp() - ais.vsp()) > 0.001) r.add("vsp");
+        if (!Objects.equals(z.getVsp(), ais.vsp())
+                && (z.getVsp() == null || ais.vsp() == null || Math.abs(z.getVsp() - ais.vsp()) > 0.001)) {
+            r.add("vsp");
+        }
         return r;
     }
 
@@ -69,7 +74,7 @@ public class AdminService {
                 case "vsp" -> {
                     double v = Double.parseDouble(h.replace(',', '.'));
                     if (v < 1 || v > 4) throw new IllegalArgumentException("VŠP musí byť v rozsahu 1,00 – 4,00.");
-                    povodna = Format.cislo(z.getVsp());
+                    povodna = z.getVsp() == null ? "bez VŠP" : Format.cislo(z.getVsp());
                     z.setVsp(Math.round(v * 100) / 100.0);
                     nova = Format.cislo(z.getVsp());
                 }
@@ -124,8 +129,10 @@ public class AdminService {
     @Transactional
     public void nastavPoradie(Ziadost z, Administrator admin, Integer nove, String dovod) {
         vyzadujDovod(dovod);
-        if (nove != null && nove < 1) {
-            throw new IllegalArgumentException("Poradie musí byť kladné číslo.");
+        // TC.25: ručné poradie musí byť v rozsahu 1 až počet žiadostí v období
+        long pocet = ziadosti.countByObdobie(z.getObdobie());
+        if (nove != null && (nove < 1 || nove > pocet)) {
+            throw new IllegalArgumentException("Poradie musí byť v rozsahu 1 až " + pocet + " (počet žiadostí v období).");
         }
         if (nove == null && z.getRucnePoradie() == null) {
             throw new IllegalArgumentException("Žiadosť nemá ručne nastavené poradie.");
@@ -155,20 +162,40 @@ public class AdminService {
 
     // UC.14
     @Transactional
-    public void ulozObdobie(Long id, String akademickyRok, LocalDate zaciatok, LocalDate koniec, Administrator admin) {
+    public void ulozObdobie(Long id, String akademickyRok, LocalDateTime zaciatok, LocalDateTime koniec, Administrator admin) {
         if (akademickyRok == null || akademickyRok.isBlank() || zaciatok == null || koniec == null) {
             throw new IllegalArgumentException("Vyplňte akademický rok, začiatok aj koniec obdobia.");
         }
-        if (koniec.isBefore(zaciatok)) {
-            throw new IllegalArgumentException("Koniec obdobia musí byť po jeho začiatku.");
+        String rok = akademickyRok.trim();
+        if (!rok.matches("\\d{4}/\\d{4}")) {
+            throw new IllegalArgumentException("Akademický rok zadajte v tvare RRRR/RRRR.");
+        }
+        // TC.29 krok 1
+        if (!zaciatok.isBefore(koniec)) {
+            throw new IllegalArgumentException("Začiatok obdobia musí byť skorší ako koniec.");
+        }
+        // UC.14 E2, TC.29 krok 2: rovnaký akademický rok alebo prekrytie s iným obdobím
+        for (ObdobiePodavania ine : obdobia.findAll()) {
+            if (ine.getId().equals(id)) {
+                continue;
+            }
+            if (ine.getAkademickyRok().trim().equals(rok)) {
+                throw new IllegalArgumentException("Pre akademický rok " + rok + " už je nastavené obdobie podávania.");
+            }
+            if (!zaciatok.isAfter(ine.getKoniec()) && !koniec.isBefore(ine.getZaciatok())) {
+                throw new IllegalArgumentException("Obdobie sa prekrýva s obdobím " + ine.getAkademickyRok()
+                        + " (" + ine.getZaciatok().format(DATUM_CAS) + " – " + ine.getKoniec().format(DATUM_CAS) + ").");
+            }
         }
         ObdobiePodavania o = id == null ? new ObdobiePodavania() : obdobia.findById(id).orElseThrow();
-        o.setAkademickyRok(akademickyRok.trim());
+        o.setAkademickyRok(rok);
         o.setZaciatok(zaciatok);
         o.setKoniec(koniec);
         o.setNastavil(admin);
         obdobia.save(o);
     }
+
+    private static final DateTimeFormatter DATUM_CAS = DateTimeFormatter.ofPattern("d. M. yyyy H:mm");
 
     private static void vyzadujDovod(String dovod) {
         if (dovod == null || dovod.isBlank()) {

@@ -27,6 +27,10 @@ class BodovaTabulkaAndPoradieTest {
 
         // Oba bonusy naraz (VŠP 1,00 -> 100 b. + 50 km -> 50 b. + 20 + 20 = 190,00)
         assertThat(BodovaTabulka.body(1.00, 50, true, true)).isEqualTo(190.00);
+
+        // UC.03 A2: študent 1. ročníka bez VŠP -> 0,00 b. za prospech (hodnotí sa vzdialenosť + bonusy)
+        assertThat(BodovaTabulka.zaProspech(null)).isEqualTo(0.0);
+        assertThat(BodovaTabulka.body(null, 80, true, false)).isEqualTo(100.00);
     }
 
     @Test

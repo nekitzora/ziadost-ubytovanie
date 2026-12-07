@@ -15,7 +15,11 @@ spring:
     password: ubyt
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
   security:
     oauth2:
       client:

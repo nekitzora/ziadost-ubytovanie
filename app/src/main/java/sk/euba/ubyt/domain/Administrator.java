@@ -1,5 +1,6 @@
 package sk.euba.ubyt.domain;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import lombok.Getter;
@@ -13,6 +14,7 @@ import lombok.Setter;
 public class Administrator {
 
     @Id
+    @Column(name = "login_administratora")
     private String login;
     private String meno;
     private String priezvisko;

@@ -9,7 +9,7 @@
             <div>
                 <h1>Žiadosti a poradie</h1>
                 <p th:if="${obdobie}">Akademický rok <b th:text="${obdobie.akademickyRok}"></b> · podávanie
-                    <span th:text="${#temporals.format(obdobie.zaciatok, 'd. M.')} + ' – ' + ${#temporals.format(obdobie.koniec, 'd. M. yyyy')}"></span>
+                    <span th:text="${#temporals.format(obdobie.zaciatok, 'd. M.')} + ' – ' + ${#temporals.format(obdobie.koniec, 'd. M. yyyy H:mm')}"></span>
                     <span class="pill ms-1" th:classappend="${obdobie.otvorene} ? 'pill-otvorene' : 'pill-uzavrete'"
                           th:text="${obdobie.otvorene} ? 'otvorené' : 'uzavreté'"></span></p>
             </div>
@@ -63,7 +63,7 @@
                         <td class="text-center" th:text="${z.rocnik}"></td>
                         <td class="text-end text-nowrap">
                             <i th:if="${nesulad.contains(z.id)}" class="bi bi-exclamation-triangle-fill diff-mark me-1" title="Údaje sa líšia od AIS"></i>
-                            <span th:text="${#numbers.formatDecimal(z.vsp, 1, 2, 'COMMA')}"></span></td>
+                            <span th:text="${z.vsp != null} ? ${#numbers.formatDecimal(z.vsp, 1, 2, 'COMMA')} : '—'"></span></td>
                         <td class="text-end" th:text="${z.vzdialenostKm}"></td>
                         <td class="text-center text-nowrap">
                             <i th:if="${z.bonusSocialny}" class="bi bi-people-fill text-primary" title="Bonus za sociálne zázemie"></i>
