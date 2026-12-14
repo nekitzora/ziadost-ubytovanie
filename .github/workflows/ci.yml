@@ -1,0 +1,116 @@
+# CI/CD pipeline prototypu "Žiadosť o ubytovanie"
+#  1. test    – automatizované testy bez GUI (mvn test)
+#  2. build   – zostavenie Docker obrazu aplikácie (na main aj publikovanie do GHCR)
+#  3. smoke   – nasadenie celého prostredia cez Docker Compose a overenie dostupnosti
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Testy (mvn test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: app/pom.xml
+
+      - name: Spustiť testy
+        run: mvn -B test
+
+      - name: Uložiť výsledky testov
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: app/target/surefire-reports/
+          if-no-files-found: ignore
+
+  build:
+    name: Docker obraz
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Prihlásenie do GitHub Container Registry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Značky obrazu
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=sha
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Zostaviť (a na main publikovať) obraz
+        uses: docker/build-push-action@v6
+        with:
+          context: ./app
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  smoke:
+    name: Nasadenie a smoke test (Docker Compose)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Spustiť prostredie
+        run: docker compose up -d --build
+
+      - name: Overiť dostupnosť aplikácie
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8080/ >/dev/null 2>&1; then
+              echo "Aplikácia odpovedá na http://localhost:8080"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Aplikácia neodpovedala v časovom limite" >&2
+          exit 1
+
+      - name: Logy pri chybe
+        if: failure()
+        run: docker compose logs --no-color
+
+      - name: Zastaviť prostredie
+        if: always()
+        run: docker compose down -v
