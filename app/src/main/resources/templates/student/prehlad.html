@@ -7,7 +7,7 @@
     <main class="main">
         <div class="page-head">
             <div>
-                <h1 th:text="'Dobrý deň, ' + ${student.meno} + '!'">Dobrý deň!</h1>
+                <h1 th:text="'Dobrý deň, pekny student ' + ${student.meno} + '!'">Dobrý deň!</h1>
                 <p th:if="${obdobie}">
                     Akademický rok <b th:text="${obdobie.akademickyRok}"></b> · podávanie žiadostí
                     <span th:text="${#temporals.format(obdobie.zaciatok, 'd. M.')} + ' – ' + ${#temporals.format(obdobie.koniec, 'd. M. yyyy H:mm')}"></span>
