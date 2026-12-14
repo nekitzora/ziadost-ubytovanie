@@ -2,6 +2,7 @@
 #  1. test    – automatizované testy bez GUI (mvn test)
 #  2. build   – zostavenie Docker obrazu aplikácie (na main aj publikovanie do GHCR)
 #  3. smoke   – nasadenie celého prostredia cez Docker Compose a overenie dostupnosti
+#  4. deploy  – na main nasadenie na server (SSH -> scripts/server-deploy.sh)
 name: CI/CD
 
 on:
@@ -13,7 +14,8 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # na main sa rozbehnuté nasadenie neprerušuje
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -114,3 +116,48 @@ jobs:
       - name: Zastaviť prostredie
         if: always()
         run: docker compose down -v
+
+  deploy:
+    name: Nasadenie na server
+    needs: [build, smoke]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://ziadost-ubytovanie.duckdns.org
+    env:
+      DEPLOY_HOST: ziadost-ubytovanie.duckdns.org
+      DEPLOY_USER: ubuntu
+      # verejný kľúč servera (overený odtlačok SHA256:gnGoUiT0BPU1ai4oRRIIK62Gx1VWod1cV+Q7Hp3EoXI)
+      DEPLOY_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBGLVwvspvT7BEh5uDFTRlsDPa+iXirQucmSJMvnlLD4
+    steps:
+      - name: Nasadiť cez SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then
+            echo "::error::Chýba secret DEPLOY_SSH_KEY"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "$DEPLOY_HOST $DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+          # deploy kľúč má na serveri vynútený príkaz ~/deploy-ziadost.sh
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+            "$DEPLOY_USER@$DEPLOY_HOST"
+
+      - name: Overiť verejnú adresu
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS -o /dev/null https://ziadost-ubytovanie.duckdns.org/; then
+              echo "https://ziadost-ubytovanie.duckdns.org odpovedá"
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+
+      - name: Odstrániť kľúč
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
